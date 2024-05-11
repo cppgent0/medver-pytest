@@ -7,7 +7,7 @@ from medver_pytest import pth
 
 
 # -------------------
-## holds sample pytest-ver verification tests
+## holds sample medver-pytest verification tests
 class TestSample(unittest.TestCase):
 
     # --------------------
