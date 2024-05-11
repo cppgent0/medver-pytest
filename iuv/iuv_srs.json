@@ -1,0 +1,218 @@
+{
+    "IUV-013": {
+        "group": "basic",
+        "desc": "Protocol, summary and trace information shall be saved to JSON files"
+    },
+    "IUV-014": {
+        "group": "basic",
+        "desc": "If a component, step or other prerequisite is not done, the test case shall call abort"
+    },
+    "IUV-015": {
+        "group": "basic",
+        "desc": "There shall be minimal logging"
+    },
+    "IUV-061": {
+        "group": "results",
+        "desc": "When a verification fails, the expected value and the actual value shall be displayed"
+    },
+    "IUV-001": {
+        "group": "protocols",
+        "desc": "A testcase shall have an empty protocol unless the protocol is specifically defined"
+    },
+    "IUV-002": {
+        "group": "protocols",
+        "desc": "A protocol shall have empty information unless the protocol information is specifically defined"
+    },
+    "IUV-003": {
+        "group": "protocols",
+        "desc": "A protocol can have only one DUT version"
+    },
+    "IUV-004": {
+        "group": "protocols",
+        "desc": "A protocol can have only one DUT serial number"
+    },
+    "IUV-010": {
+        "group": "steps",
+        "desc": "A protocol shall have empty list of steps unless a step is specifically defined"
+    },
+    "IUV-011": {
+        "group": "steps",
+        "desc": "A step shall have empty information unless the step information is specifically defined"
+    },
+    "IUV-012": {
+        "group": "steps",
+        "desc": "A protocol can have multiple steps"
+    },
+    "IUV-021": {
+        "group": "results",
+        "desc": "The result value for a passing verification function shall be 'PASS'"
+    },
+    "IUV-022": {
+        "group": "result formatting",
+        "desc": "The default formatter shall be None"
+    },
+    "IUV-020": {
+        "group": "result formatting",
+        "desc": "Integer expected and actual values shall be displayed as decimal integers"
+    },
+    "IUV-023": {
+        "group": "result formatting",
+        "desc": "String expected and actual values shall be displayed as strings"
+    },
+    "IUV-024": {
+        "group": "result formatting",
+        "desc": "float expected and actual values shall be displayed as floats"
+    },
+    "IUV-025": {
+        "group": "result formatting",
+        "desc": "lists expected and actual values shall be displayed as a list with enclosing square brackets"
+    },
+    "IUV-026": {
+        "group": "result formatting",
+        "desc": "Dictionary expected and actual values shall be displayed as a dictionary with enclosing braces"
+    },
+    "IUV-027": {
+        "group": "result formatting",
+        "desc": "Byte string expected and actual values shall be displayed as a byte string with enclosing b''"
+    },
+    "IUV-028": {
+        "group": "result formatting",
+        "desc": "Bytearray expected and actual values shall be displayed as a bytearray with eenclosing bytearray()"
+    },
+    "IUV-038": {
+        "group": "result formatting",
+        "desc": "bool expected and actual values shall be displayed as a string e.g. 'True' or 'False'"
+    },
+    "IUV-060": {
+        "group": "result formatting",
+        "desc": "regex pattern expected and actual values shall be displayed as a string e.g. r'x'"
+    },
+    "IUV-029": {
+        "group": "result formatting",
+        "desc": "When as_hex is specified, an integer shall be displayed as an 8 digit hex value"
+    },
+    "IUV-030": {
+        "group": "result formatting",
+        "desc": "The formatter shall indicate the callers selected options"
+    },
+    "IUV-031": {
+        "group": "result formatting",
+        "desc": "When as_hex is specified, and a byte string expected and actual values shall be displayed as a formatted byte sequence in hexadecimal"
+    },
+    "IUV-032": {
+        "group": "result formatting",
+        "desc": "When as_hex is specified, and a bytearray expected and actual values shall be displayed as a formatted byte sequence in hexadecimal"
+    },
+    "IUV-033": {
+        "group": "result formatting",
+        "desc": "When a format string is specified, an integer expected and actual values shall be displayed as defined by the format string"
+    },
+    "IUV-034": {
+        "group": "result formatting",
+        "desc": "When a format string is specified, a float expected and actual values shall be displayed as defined by the format string"
+    },
+    "IUV-035": {
+        "group": "result formatting",
+        "desc": "When an actual tag is specified, the actual value shall be displayed as defined by the actual tag"
+    },
+    "IUV-036": {
+        "group": "results",
+        "desc": "The result value for a failing verification function shall be 'FAIL'"
+    },
+    "IUV-037": {
+        "group": "result formatting",
+        "desc": "When as_hex is specified, a string shall be displayed as an ascii byte array"
+    },
+    "IUV-039": {
+        "group": "verify functions",
+        "desc": "A verify() function shall confirm the value passed in is True"
+    },
+    "IUV-040": {
+        "group": "verify functions",
+        "desc": "A verify_equal() function shall confirm the two values passed are equal"
+    },
+    "IUV-041": {
+        "group": "verify functions",
+        "desc": "A verify_not_equal() function shall confirm the two values passed are not equal"
+    },
+    "IUV-042": {
+        "group": "verify functions",
+        "desc": "A verify_false() function shall confirm the value passed in is False"
+    },
+    "IUV-043": {
+        "group": "verify functions",
+        "desc": "A verify_regex() function shall confirm the actual value matches the expected pattern"
+    },
+    "IUV-044": {
+        "group": "verify functions",
+        "desc": "A verify_not_regex() function shall confirm the actual value does not match the expected pattern"
+    },
+    "IUV-045": {
+        "group": "verify functions",
+        "desc": "A verify_ge() function shall confirm the left value is greater or equal to the right value"
+    },
+    "IUV-046": {
+        "group": "verify functions",
+        "desc": "A verify_gt() function shall confirm the left value is greater than the right value"
+    },
+    "IUV-047": {
+        "group": "verify functions",
+        "desc": "A verify_le() function shall confirm the left value is less than or equal to the right value"
+    },
+    "IUV-048": {
+        "group": "verify functions",
+        "desc": "A verify_lt() function shall confirm the left value is less than the right value"
+    },
+    "IUV-049": {
+        "group": "verify functions",
+        "desc": "A verify_in() function shall confirm the actual value is one of the values in the expected list"
+    },
+    "IUV-050": {
+        "group": "verify functions",
+        "desc": "A verify_not_in() function shall confirm the actual value is not one of the values in the expected list"
+    },
+    "IUV-051": {
+        "group": "verify functions",
+        "desc": "A verify_none() function shall confirm the actual value is None"
+    },
+    "IUV-052": {
+        "group": "verify functions",
+        "desc": "A verify_not_none() function shall confirm the actual value is not None"
+    },
+    "IUV-053": {
+        "group": "result formatting",
+        "desc": "None expected and actual values shall be displayed as a string e.g. 'None'"
+    },
+    "IUV-054": {
+        "group": "verify functions",
+        "desc": "A verify_delta() function shall confirm the actual value is within the expected value +/- the delta value"
+    },
+    "IUV-055": {
+        "group": "verify functions",
+        "desc": "A verify_delta_pct() function shall confirm the actual value is within the expected value +/- the delta percentage value"
+    },
+    "IUV-056": {
+        "group": "verify functions",
+        "desc": "A verify_not_delta() function shall confirm the actual value is outside the expected value +/- the delta value"
+    },
+    "IUV-057": {
+        "group": "verify functions",
+        "desc": "A verify_not_delta_pct() function shall confirm the actual value is outside the expected value +/- the delta percentage value"
+    },
+    "IUV-058": {
+        "group": "results",
+        "desc": "The verification functions shall take a single value for the reqid"
+    },
+    "IUV-059": {
+        "group": "results",
+        "desc": "The verification functions shall take a list of reqids, possibly empty"
+    },
+    "IUV-062": {
+        "group": "results",
+        "desc": "The verification result location shall report the file and line number of the ver.verify*() function call"
+    },
+    "IUV-063": {
+        "group": "verify functions",
+        "desc": "A verify_is_none() function shall confirm the actual value is None"
+    }
+}

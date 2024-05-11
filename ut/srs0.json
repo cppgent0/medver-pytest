@@ -1,0 +1,7 @@
+{
+    "MOCK-001": {
+        "tester": "both",
+        "group": "dummy",
+        "desc": "mock requirement 001"
+    }
+}

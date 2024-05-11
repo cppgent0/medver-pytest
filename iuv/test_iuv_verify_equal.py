@@ -1,0 +1,72 @@
+import unittest
+
+from medver_pytest import pth
+
+
+# -------------------
+class TestVerifyEqual(unittest.TestCase):
+
+    # --------------------
+    @classmethod
+    def setUpClass(cls):
+        pth.init()
+
+    # -------------------
+    def setUp(self):
+        pth.iuv.init_each_test()
+
+    # -------------------
+    def tearDown(self):
+        pass
+
+    # --------------------
+    @classmethod
+    def tearDownClass(cls):
+        pth.term()
+
+        pth.iuv.iuv_verify(0, len(pth.iuv.logger_lines), 'IUV-015')
+        pth.iuv.iuv_verify(False, pth.iuv.abort_called, 'IUV-014')
+
+    # --------------------
+    def test_1_verify_equal_fail(self):
+        pth.proto.protocol('tp-0231', 'test verify_equal fail')
+        pth.proto.step('verify_equal - fail')
+
+        pth.ver.verify_equal(0x30, 0x31, reqids='MOCK-001')
+
+        act_proto = pth.proto.iuv_get_protocol()
+        step = act_proto['steps'][0]
+        result = step['results'][0]
+
+        # check result has int format
+        pth.iuv.iuv_verify('FAIL', result['result'], ['IUV-040', 'IUV-036'])
+        pth.iuv.iuv_verify(str(0x30), result['expected_formatted'], 'IUV-020')
+        pth.iuv.iuv_verify('int', result['expected_type'], 'IUV-020')
+        pth.iuv.iuv_verify(str(0x31), result['actual_formatted'], 'IUV-020')
+        pth.iuv.iuv_verify('int', result['actual_type'], 'IUV-020')
+        pth.iuv.iuv_verify('test_iuv_verify_equal', result['location'][0:21], 'IUV-062')
+
+        pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
+        pth.iuv.iuv_verify('Expected (int)     : 48', pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify('Actual   (int)     : 49', pth.iuv.stdout_lines[1], 'IUV-061')
+
+    # --------------------
+    def test_1_verify_equal_pass(self):
+        pth.proto.protocol('tp-0232', 'test verify_equal pass')
+        pth.proto.step('verify_equal - pass')
+
+        pth.ver.verify_equal(0x30, 0x30, reqids='MOCK-001')
+
+        act_proto = pth.proto.iuv_get_protocol()
+        step = act_proto['steps'][0]
+        result = step['results'][0]
+
+        # check result has int format
+        pth.iuv.iuv_verify('PASS', result['result'], ['IUV-040', 'IUV-021'])
+        pth.iuv.iuv_verify(str(0x30), result['expected_formatted'], 'IUV-020')
+        pth.iuv.iuv_verify('int', result['expected_type'], 'IUV-020')
+        pth.iuv.iuv_verify(str(0x30), result['actual_formatted'], 'IUV-020')
+        pth.iuv.iuv_verify('int', result['actual_type'], 'IUV-020')
+        pth.iuv.iuv_verify('test_iuv_verify_equal', result['location'][0:21], 'IUV-062')
+
+        pth.iuv.iuv_verify(0, len(pth.iuv.stdout_lines), 'IUV-061')

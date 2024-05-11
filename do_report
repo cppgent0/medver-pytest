@@ -1,0 +1,48 @@
+#! /bin/bash
+
+# medver_pytest_DEV=1
+pyexe="unset"
+cmn_mod_name="unset"
+source tools/xplat_utils/set_common.sh
+
+# --------------------
+function local_main_setup() {
+  if [ -n "$medver_pytest_DEV" ]; then
+    echo "==== running medver_pytest_DEV mode" | cmn_tee
+  else
+    echo "==== running ${cmn_mod_name} in venv" | cmn_tee
+  fi
+}
+
+# --------------------
+# run setup
+function local_run_setup() {
+  if [ -n "$medver_pytest_DEV" ]; then
+    $pyexe -m pip uninstall -y ${cmn_mod_name}
+  fi
+}
+
+# --------------------
+# run report
+function run_report() {
+  # no coverage
+  # pytest --iuvmode iuv/test_iuv_report.py -k test_0_report
+  $pyexe helpers/ver_report.py "$@" | cmn_tee
+  cmn_check_rc 'report'
+}
+
+# --------------------
+# ---- Main
+tag="do_report"
+
+cmn_main_setup do_report
+local_main_setup
+cmn_run_setup
+local_run_setup
+# generate files but no stdout
+cmn_gen_files False
+
+run_report "$@"
+
+cmn_log_overall "$tag"
+exit "${OVERALLRC}"

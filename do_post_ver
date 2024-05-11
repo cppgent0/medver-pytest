@@ -1,0 +1,11 @@
+#! /bin/bash
+
+# Note: for medver-pytest only;
+rm -rf out/ver
+mkdir -p out/ver
+cp out/iuv0/*.json out/ver/
+./do_report
+# <<< end
+
+source tools/xplat_utils/set_common.sh
+cmn_do_post_ver "$@"
