@@ -4,7 +4,7 @@ pycodestyle==2.11.1
 pylint==3.1.0
 pytest==8.2.0
 pytest-cov==5.0.0
-# medver-pytest>=1.0.0
+medver-pytest>=1.0.0
 setuptools==69.5.1
 twine==5.0.0
 jsmin==3.0.1

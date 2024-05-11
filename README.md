@@ -127,15 +127,15 @@ $pyexe helpers/ver_report.py
 
 ```bash
 ls out/ver
-medver_pytest.log   # the log output
-medver_pytest.txt   # output from doit script
-*_protocol.json  # data generated during the test case run
-summary.docx     # docx version of summary document
-summary.pdf      # pdf version of summary document
-summary.txt      # text version of summary document
-test_protocol.*  # test protocol document in various formats
-test_report.*    # test report document in various formats
-trace.*          # trace matrix document in various formats 
+medver_pytest.log # the log output
+medver_pytest.txt # output from doit script
+*_protocol.json   # data generated during the test case run
+summary.docx      # docx version of summary document
+summary.pdf       # pdf version of summary document
+summary.txt       # text version of summary document
+test_protocol.*   # test protocol document in various formats
+test_report.*     # test report document in various formats
+trace.*           # trace matrix document in various formats 
 ```
 
 ## Check conftest.py

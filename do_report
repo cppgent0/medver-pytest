@@ -1,14 +1,14 @@
 #! /bin/bash
 
-# medver_pytest_DEV=1
+# MEDVER_PYTEST_DEV=1
 pyexe="unset"
 cmn_mod_name="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
 function local_main_setup() {
-  if [ -n "$medver_pytest_DEV" ]; then
-    echo "==== running medver_pytest_DEV mode" | cmn_tee
+  if [ -n "$MEDVER_PYTEST_DEV" ]; then
+    echo "==== running MEDVER_PYTEST_DEV mode" | cmn_tee
   else
     echo "==== running ${cmn_mod_name} in venv" | cmn_tee
   fi
@@ -17,7 +17,7 @@ function local_main_setup() {
 # --------------------
 # run setup
 function local_run_setup() {
-  if [ -n "$medver_pytest_DEV" ]; then
+  if [ -n "$MEDVER_PYTEST_DEV" ]; then
     $pyexe -m pip uninstall -y ${cmn_mod_name}
   fi
 }
