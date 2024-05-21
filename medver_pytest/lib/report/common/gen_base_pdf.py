@@ -49,6 +49,7 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
             psize = reportlab.lib.pagesizes.A4
         else:
             services.abort(f'unknown page_size: {services.cfg.page_info.page_size}')
+            return
 
         if services.cfg.page_info.orientation == 'portrait':
             self._doc = SimpleDocTemplate(path,
