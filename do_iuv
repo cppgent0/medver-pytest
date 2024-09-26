@@ -54,8 +54,7 @@ cmn_main_setup iuv
 # clear out coverage
 cmn_run_setup
 local_run_setup
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_both' ''
 run_verification "$@"
 run_report
 cmn_coverage_run

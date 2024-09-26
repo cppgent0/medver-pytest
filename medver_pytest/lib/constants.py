@@ -1,9 +1,9 @@
+from .constants_version import ConstantsVersion
+
+
 # -------------------
 ## Holds various constants
-class Constants:
-    ## the module version
-    version = None
-
+class Constants(ConstantsVersion):  # pylint: disable=too-few-public-methods
     ## trace document file name
     trace_fname = 'trace'
 
@@ -15,17 +15,3 @@ class Constants:
 
     ## test protocol document file name - no results
     tp_protocol_fname = 'test_protocol'
-
-    # -------------------
-    ## initialize the version string
-    #
-    # @return None
-    @staticmethod
-    def init():
-        import os
-        import json
-
-        path = os.path.join(os.path.abspath(os.path.dirname(__file__)), 'version.json')
-        with open(path, 'r', encoding='utf-8') as fp:
-            j = json.load(fp)
-            Constants.version = j['version']

@@ -116,15 +116,15 @@ class TestUtPageDetails(unittest.TestCase):
         self.assertEqual('err:abort called: bad item name: get_invalid', services.logger.lines[1])
 
         services.logger.ut_clear()
-        x = cfg.page_info['orientation']
+        x = cfg.page_info['orientation']  # noqa
         self.assertEqual(0, len(services.logger.lines))
 
         services.logger.ut_clear()
-        x = cfg.page_info['page_size']
+        x = cfg.page_info['page_size']  # noqa
         self.assertEqual(0, len(services.logger.lines))
 
         services.logger.ut_clear()
-        x = cfg.page_info['invalid']
+        x = cfg.page_info['invalid']  # noqa
         self.assertEqual(1, len(services.logger.lines))
         self.assertEqual('err:abort called: bad item name: invalid', services.logger.lines[0])
 

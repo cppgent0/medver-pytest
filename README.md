@@ -171,7 +171,7 @@ from medver_pytest import pth
 Note: 'pth' is a global that holds a reference to PytestHarness.
 The harness holds references to all classes needed during a test run.
 
-* next create a normal unit test for pytest/unitest
+* next create a normal unit test for pytest/unittest
 
 ```python
 # -------------------
@@ -202,7 +202,7 @@ class TestSample(unittest.TestCase):
 ```python
 # --------------------
 def test_0(self):
-    # declare a new protcol id and it's description
+    # declare a new protocol id and it's description
     pth.proto.protocol('tp-000', 'basic pass/fail tests')
     pth.proto.set_dut_serialno('sn-0123')
 
@@ -225,16 +225,16 @@ Use doit to run it:
 
 Check the stdout or the out/ver/medver_pytest.txt file:
 
-* indicates that a failure occured
+* indicates that a failure occurred
 * the return code from the script is non-zero
 
 ### Report documents
 
-Check the generated documents in the out/ver/ dirctory.
+Check the generated documents in the out/ver/ directory.
 
 * summary.pdf should indicate:
     * there are a total of 7 requirements (see srs_sample.json)
-    * there are 2 passing requirements wghich is 28.8% of all
+    * there are 2 passing requirements which is 28.8% of all
       requirements
     * there is 1 failing requirement which is 14.3% of all
       requirements
@@ -272,7 +272,7 @@ def test_init2(self):
 
     pth.proto.step('verify1 everything is equal')
     pth.ver.verify(1 == 1, reqid='SRS-001')
-    # note: this is the second time this requirment is verified
+    # note: this is the second time this requirement is verified
 
 
 # --------------------
@@ -289,7 +289,7 @@ def test_init3(self):
 * To create verification tests use pth.ver.verify()
 
 ```python
-# note: you can use normal pytest and unitest functions
+# note: you can use normal pytest and unittest functions
 # but their results won't show up in the report
 self.assertEqual(x, y)
 
@@ -329,7 +329,7 @@ verify_le(left, right)  # verify left <= right
 verify_gt(left, right)  # verify left > right
 verify_ge(left, right)  # verify left >= right
 verify_reqex(actual, regex)  # verify actual matches the regex
-verify_not_reqex(actual, regex)  # verify actual does not matche the regex
+verify_not_reqex(actual, regex)  # verify actual does not match the regex
 verify_delta(expected, actual, abs_tolerance)  # verify actual == expected within +/- tolerance
 verify_not_delta(expected, actual, abs_tolerance)  # verify actual outside +/- tolerance
 verify_delta_pct(expected, actual, pct_tolerance)  # verify actual == expected within +/- percent

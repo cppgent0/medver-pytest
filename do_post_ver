@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 # Note: for medver-pytest only;
 rm -rf out/ver
@@ -8,4 +8,4 @@ cp out/iuv0/*.json out/ver/
 # <<< end
 
 source tools/xplat_utils/set_common.sh
-cmn_do_post_ver "$@"
+cmn_do_post_ver

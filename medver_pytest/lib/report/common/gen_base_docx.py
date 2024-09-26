@@ -204,7 +204,6 @@ class GenBaseDocx:  # pylint: disable=too-few-public-methods
         line = f"{'Document Generated'}: {dts}"
         self._doc.add_paragraph(line, style='List Bullet')
 
-        Constants.init()
         line = f"{'medver-pytest version'}: v{Constants.version}"
         self._doc.add_paragraph(line, style='List Bullet')
 

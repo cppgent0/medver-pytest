@@ -23,7 +23,6 @@ class GenBaseTxt:  # pylint: disable=too-few-public-methods
         self._fp.write(f"{'Test Run ID': <20}: {services.cfg.test_run_id}\n")
         dts = Utils.get_dts(use_cfg_fmt=True)
         self._fp.write(f"{'Document Generated': <20}: {dts}\n")
-        Constants.init()
         self._fp.write(f"{'medver-pytest version': <20}: v{Constants.version}\n")
 
         services.cfg.page_info.report(self._fp)

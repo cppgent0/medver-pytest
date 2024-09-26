@@ -48,8 +48,8 @@ This step ensures additional utilities and python modules are installed correctl
 This step generates the low-level documentation
 
 ```bash
-./do_doc
-./do_check  # check Doxyfile content
+./do_doc      # check Doxyfile content
+./do_check  
 ```
 
 * **Expected**: out/doxygen.txt is empty, has no warnings or errors
@@ -70,7 +70,7 @@ This step runs various static analysis tests
 This step ensures the public version matches the current tested version
 
 ```bash
-# if necessary, update lib/constants.py with the new version string
+# if necessary, update xplat.cfg with a new version string
 ./do_publish
 # for development; allow publish if even there are open git operations
 ./do_publish allow

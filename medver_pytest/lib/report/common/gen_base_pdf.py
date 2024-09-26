@@ -277,7 +277,6 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)
 
-        Constants.init()
         line = f"{'medver-pytest version'}: v{Constants.version}"
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)

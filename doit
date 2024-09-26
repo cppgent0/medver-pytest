@@ -1,4 +1,4 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
 # MEDVER_PYTEST_DEV=1
 pyexe="unset"
@@ -6,7 +6,7 @@ cmn_mod_name="unset"
 source tools/xplat_utils/set_common.sh
 
 # --------------------
-# run it - the sample verification tests
+# run it
 function run_it() {
   echo "==== running verification tests: ${tag}" | cmn_tee
 
@@ -57,8 +57,7 @@ local_main_setup
 cmn_run_setup
 cmn_clean_out ver
 local_run_setup
-# generate files but no stdout
-cmn_gen_files False
+cmn_gen_files 'gen_both' ''
 
 run_it "$@"
 run_report "$@"

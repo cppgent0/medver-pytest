@@ -25,7 +25,6 @@ class GenBaseMinHtml:  # pylint: disable=too-few-public-methods
         self._gen_li(f'Test Run ID: {services.cfg.test_run_id}')
         dts = Utils.get_dts(use_cfg_fmt=True)
         self._gen_li(f'Document Generated: {dts}')
-        Constants.init()
         self._gen_li(f'medver-pytest version: v{Constants.version}')
         self._fp.write('</ul>\n')
 

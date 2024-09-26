@@ -68,8 +68,6 @@ class PytestHarness:
         self.proto = services.proto
         self.ver = Verifier()
 
-        Constants.init()
-
         services.cfg.init2()
         services.cfg.report()
 
@@ -102,9 +100,6 @@ class PytestHarness:
     # @return the version string
     @property
     def version(self):
-        if Constants.version is None:
-            Constants.init()
-
         return Constants.version
 
     # -------------------
