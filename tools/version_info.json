@@ -4,6 +4,8 @@
         "Ubuntu 22.04 jammy, Python 3.10": 1
     },
     "win": {},
-    "macos": {},
+    "macos": {
+        "macOS 14.5, Python 3.10": 1
+    },
     "rpi": {}
 }
