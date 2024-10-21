@@ -122,32 +122,28 @@ class DlgManualAction(DlgBase):
     #
     # @return None
     def _done_disable(self):
-        self._btn_done['state'] = 'disabled'
+        self._btn_done.config(state='disabled', fg='black', highlightbackground='black', highlightthickness=0)
 
     # -------------------
     ## enable the Done button
     #
     # @return None
     def _done_enable(self):
-        self._btn_done['state'] = 'normal'
+        self._btn_done.config(state='normal', fg='black', highlightbackground='black', highlightthickness=2)
 
     # -------------------
     ## place a highlight around the Done btn
     #
     # @return None
     def _done_highlight(self):
-        self._btn_done['fg'] = 'black'
-        self._btn_done['highlightbackground'] = 'black'
-        self._btn_done['highlightthickness'] = 2
+        self._btn_done.config(fg='black', highlightbackground='black', highlightthickness=2)
 
     # -------------------
     ## unhighlight the Done btn
     #
     # @return None
     def _done_unhighlight(self):
-        self._btn_done['fg'] = 'black'
-        self._btn_done['highlightbackground'] = 'lightgrey'
-        self._btn_done['highlightthickness'] = 2
+        self._btn_done.config(fg='black', highlightbackground='lightgrey', highlightthickness=2)
 
     # -------------------
     ## btn that indicates the tester can't do the requested action
@@ -171,32 +167,28 @@ class DlgManualAction(DlgBase):
     #
     # @return None
     def _cantdo_disable(self):
-        self._btn_cantdo['state'] = 'disabled'
+        self._btn_cantdo.config(state='disabled', fg='black', highlightbackground='black', highlightthickness=0)
 
     # -------------------
     ## enable the Can't Do button
     #
     # @return None
     def _cantdo_enable(self):
-        self._btn_cantdo['state'] = 'normal'
+        self._btn_cantdo.config(state='normal', fg='black', highlightbackground='black', highlightthickness=2)
 
     # -------------------
     ## highlight the Can't Do btn
     #
     # @return None
     def _cantdo_highlight(self):
-        self._btn_cantdo['fg'] = 'black'
-        self._btn_cantdo['highlightbackground'] = 'black'
-        self._btn_cantdo['highlightthickness'] = 2
+        self._btn_cantdo.config(fg='black', highlightbackground='black', highlightthickness=2)
 
     # -------------------
     ## unhighlight the Can't Do button
     #
     # @return None
     def _cantdo_unhighlight(self):
-        self._btn_cantdo['fg'] = 'black'
-        self._btn_cantdo['highlightbackground'] = 'lightgrey'
-        self._btn_cantdo['highlightthickness'] = 2
+        self._btn_cantdo.config(fg='black', highlightbackground='lightgrey', highlightthickness=2)
 
     # -------------------
     ## Create the Reason text area. The tester fills
@@ -218,7 +210,7 @@ class DlgManualAction(DlgBase):
         self._txt_reason.focus()
         ## set callback for key release
         self._txt_reason.bind('<KeyRelease>', self._reason_key_pressed)
-        self._txt_reason.grid(row=row, column=col, sticky='NSWE', columnspan=3)
+        self._txt_reason.grid(row=row, column=col, sticky='NEWS', columnspan=3)
 
     # -------------------
     ## handle an entry in the Reason box

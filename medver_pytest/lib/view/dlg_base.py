@@ -1,6 +1,7 @@
 import tkinter as tk
 
 from .. import services
+from ..os_specific import OsSpecific
 
 
 # -------------------
@@ -128,9 +129,13 @@ class DlgBase:  # pylint: disable=too-few-public-methods
 
         # use last position if non-0, otherwise center it
         if services.status.last_position_saved():
-            # note: the 37 is the height of the OS provided top bar
-            # TODO check if 37 is valid in Windows and MacOs
-            self._dlg.geometry(f'+{services.status.last_position_x}+{services.status.last_position_y - 37}')
+            OsSpecific.init()
+            if OsSpecific.os_name == 'macos':
+                offset = 0
+            else:
+                # note: the 37 is the height of the OS provided top bar
+                offset = 37
+            self._dlg.geometry(f'+{services.status.last_position_x}+{services.status.last_position_y - offset}')
             self._dlg.update_idletasks()
         else:
             # center the window
@@ -184,7 +189,7 @@ class DlgBase:  # pylint: disable=too-few-public-methods
         self._create_tester_name(row, 1)
 
     # -------------------
-    ## create the tester intials Entry box
+    ## create the tester initials Entry box
     #
     # @param row   the row to place the widget in
     # @param col   the column to place the widget in
@@ -228,10 +233,10 @@ class DlgBase:  # pylint: disable=too-few-public-methods
                                          font=self.common_font,
                                          fg='black',
                                          bg='lightgrey')
-        self._lbl_tester_name.grid(row=row, column=col, sticky='NSWE', columnspan=2, ipady=5)
+        self._lbl_tester_name.grid(row=row, column=col, sticky='NEWS', columnspan=2, ipady=5)
 
     # -------------------
-    ## handle an entry in the tester intial box
+    ## handle an entry in the tester initial box
     #
     # @param unused   ignored; the key that was pressed
     # @return None
