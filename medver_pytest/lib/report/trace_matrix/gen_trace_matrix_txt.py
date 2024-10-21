@@ -32,6 +32,7 @@ class GenTraceMatrixTxt(GenBaseTxt, GenTraceMatrixBase):
             self._gen_title('Trace Matrix')
 
             self._load_matrix_requirements()
+            ## see base class doc
             self._report_requirements(self._report_header, self._report_desc, self._report_details)
 
     # -------------------

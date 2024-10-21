@@ -47,6 +47,7 @@ class GenTraceMatrixMinHtml(GenBaseMinHtml, GenTraceMatrixBase):
             self._gen_tr_close()
             self._gen_thead_close()
             self._gen_tbody_open()
+            ## see base class doc
             self._report_requirements(self._report_header, self._report_desc, self._report_details)
             self._gen_tbody_close()
             self._gen_table_close()

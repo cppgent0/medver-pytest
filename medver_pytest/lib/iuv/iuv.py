@@ -265,6 +265,7 @@ class IUV:
     def report(self):
         logger.line('')
 
+        ## see function self._log
         self._reqmts.report_trace(self._log)
         self._reqmts.report_missing(self._log)
 

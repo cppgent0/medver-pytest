@@ -54,6 +54,7 @@ class GenTraceMatrixDocx(GenBaseDocx, GenTraceMatrixBase):
         self._gen_table_header_row()
 
         self._load_matrix_requirements()
+        ## see base class doc
         self._report_requirements(self._report_header, self._report_desc, self._report_details)
 
     # -------------------
