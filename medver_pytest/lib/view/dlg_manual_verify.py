@@ -96,9 +96,10 @@ class DlgManualVerify(DlgBase):
                                 wrap=tk.WORD,  # wrap text on a word boundary
                                 height=5,  # lines
                                 width=self.col0_txt_width,
-                                bg='white',
                                 font=self.common_font,
-                                highlightbackground='lightgrey', highlightthickness=1)
+                                fg='black',
+                                bg='lightgrey',
+                                highlightbackground='black', highlightthickness=2)
         lbl.insert(1.0, verify_desc)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='NSWE', columnspan=3)
@@ -114,9 +115,10 @@ class DlgManualVerify(DlgBase):
                                 wrap=tk.WORD,  # wrap text on a word boundary
                                 height=5,  # lines
                                 width=self.col0_txt_width,
-                                bg='white',
                                 font=self.common_font,
-                                highlightbackground='lightgrey', highlightthickness=1)
+                                fg='black',
+                                bg='lightgrey',
+                                highlightbackground='black', highlightthickness=2)
         lbl.insert(1.0, expected)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='NSWE', columnspan=3)
@@ -130,11 +132,12 @@ class DlgManualVerify(DlgBase):
     def _create_pass_btn(self, row, col):
         self._btn_pass = tk.Button(self._frame, text='Pass',
                                    command=lambda: self._handle_click('pass'),
-                                   font=self.common_font,
-                                   bg='lightgreen', fg='black',
                                    width=self.col0_btn_width,
-                                   # note: 4 thickness prevents buttons from moving when they are pressed
-                                   highlightbackground='white', highlightthickness=4)
+                                   font=self.common_font,
+                                   fg='black',
+                                   bg='lightgreen',
+                                   disabledforeground='lightgrey',
+                                   highlightbackground='lightgrey', highlightthickness=2)
         self._btn_pass.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -158,16 +161,16 @@ class DlgManualVerify(DlgBase):
     def _pass_highlight(self):
         self._btn_pass['fg'] = 'black'
         self._btn_pass['highlightbackground'] = 'black'
-        self._btn_pass['highlightthickness'] = 4
+        self._btn_pass['highlightthickness'] = 2
 
     # -------------------
     ## unhighlight the Done btn
     #
     # @return None
     def _pass_unhighlight(self):
-        self._btn_pass['fg'] = 'darkgrey'
-        self._btn_pass['highlightbackground'] = 'white'
-        self._btn_pass['highlightthickness'] = 4
+        self._btn_pass['fg'] = 'black'
+        self._btn_pass['highlightbackground'] = 'lightgrey'
+        self._btn_pass['highlightthickness'] = 2
 
     # -------------------
     ## btn that indicates the tester failed the verififcation
@@ -178,10 +181,12 @@ class DlgManualVerify(DlgBase):
     def _create_fail_btn(self, row, col):
         self._btn_fail = tk.Button(self._frame, text='Fail',
                                    command=lambda: self._handle_click('fail'),
-                                   font=self.common_font,
-                                   bg='gold', fg='black',
                                    width=self.col0_btn_width,
-                                   highlightbackground='white', highlightthickness=1)
+                                   font=self.common_font,
+                                   fg='black',
+                                   bg='gold',
+                                   disabledforeground='lightgrey',
+                                   highlightbackground='lightgrey', highlightthickness=2)
         self._btn_fail.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -205,16 +210,16 @@ class DlgManualVerify(DlgBase):
     def _fail_highlight(self):
         self._btn_fail['fg'] = 'black'
         self._btn_fail['highlightbackground'] = 'black'
-        self._btn_fail['highlightthickness'] = 4
+        self._btn_fail['highlightthickness'] = 2
 
     # -------------------
     ## unhighlight the Can't Do button
     #
     # @return None
     def _fail_unhighlight(self):
-        self._btn_fail['fg'] = 'darkgrey'
-        self._btn_fail['highlightbackground'] = 'white'
-        self._btn_fail['highlightthickness'] = 4
+        self._btn_fail['fg'] = 'black'
+        self._btn_fail['highlightbackground'] = 'lightgrey'
+        self._btn_fail['highlightthickness'] = 2
 
     # -------------------
     ## Create the Actual text area. The tester fills
@@ -228,10 +233,10 @@ class DlgManualVerify(DlgBase):
                                              wrap=tk.WORD,  # wrap text on a word boundary
                                              height=height,  # lines
                                              width=self.col0_txt_width,
+                                             font=self.common_font,
                                              fg='black',
                                              bg='white',
-                                             font=self.common_font,
-                                             highlightbackground='lightgrey', highlightthickness=1)
+                                             highlightbackground='lightgrey', highlightthickness=2)
         self._txt_actual.configure(state='disabled')  # initially, make it readonly
         self._txt_actual.focus()
         ## set callback for key release
@@ -272,7 +277,7 @@ class DlgManualVerify(DlgBase):
     # @return None
     def _actual_disable(self):
         self._txt_actual['state'] = 'disabled'
-        self._txt_actual['fg'] = 'lightgrey'
+        self._txt_actual['fg'] = 'black'
 
     # -------------------
     ## enable the actual text box

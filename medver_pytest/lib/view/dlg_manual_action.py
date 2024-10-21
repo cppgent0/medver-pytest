@@ -93,9 +93,10 @@ class DlgManualAction(DlgBase):
                                 wrap=tk.WORD,  # wrap text on a word boundary
                                 height=5,  # lines
                                 width=self.col0_txt_width,
-                                bg='white',
                                 font=self.common_font,
-                                highlightbackground='lightgrey', highlightthickness=1)
+                                fg='black',
+                                bg='lightgrey',
+                                highlightbackground='black', highlightthickness=2)
         lbl.insert(1.0, action_desc)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='WE', columnspan=3)
@@ -108,11 +109,12 @@ class DlgManualAction(DlgBase):
     def _create_done_btn(self, row):
         self._btn_done = tk.Button(self._frame, text='Done',
                                    command=lambda: self._handle_click('done'),
-                                   font=self.common_font,
-                                   bg='lightgreen', fg='black',
                                    width=self.col0_btn_width,
-                                   # note: 4 thickness prevents buttons from moving when they are pressed
-                                   highlightbackground='white', highlightthickness=4)
+                                   font=self.common_font,
+                                   fg='black',
+                                   bg='lightgreen',
+                                   disabledforeground='lightgrey',
+                                   highlightbackground='black', highlightthickness=2)
         self._btn_done.grid(row=row, column=0, sticky='W')
 
     # -------------------
@@ -136,16 +138,16 @@ class DlgManualAction(DlgBase):
     def _done_highlight(self):
         self._btn_done['fg'] = 'black'
         self._btn_done['highlightbackground'] = 'black'
-        self._btn_done['highlightthickness'] = 4
+        self._btn_done['highlightthickness'] = 2
 
     # -------------------
     ## unhighlight the Done btn
     #
     # @return None
     def _done_unhighlight(self):
-        self._btn_done['fg'] = 'darkgrey'
-        self._btn_done['highlightbackground'] = 'white'
-        self._btn_done['highlightthickness'] = 4
+        self._btn_done['fg'] = 'black'
+        self._btn_done['highlightbackground'] = 'lightgrey'
+        self._btn_done['highlightthickness'] = 2
 
     # -------------------
     ## btn that indicates the tester can't do the requested action
@@ -156,10 +158,12 @@ class DlgManualAction(DlgBase):
     def _create_cantdo_btn(self, row, col):
         self._btn_cantdo = tk.Button(self._frame, text='Can\'t Do',
                                      command=lambda: self._handle_click('cantdo'),
-                                     font=self.common_font,
-                                     bg='gold', fg='black',
                                      width=self.col0_btn_width,
-                                     highlightbackground='white', highlightthickness=4)
+                                     font=self.common_font,
+                                     fg='black',
+                                     bg='gold',
+                                     disabledforeground='lightgrey',
+                                     highlightbackground='black', highlightthickness=2)
         self._btn_cantdo.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -183,16 +187,16 @@ class DlgManualAction(DlgBase):
     def _cantdo_highlight(self):
         self._btn_cantdo['fg'] = 'black'
         self._btn_cantdo['highlightbackground'] = 'black'
-        self._btn_cantdo['highlightthickness'] = 4
+        self._btn_cantdo['highlightthickness'] = 2
 
     # -------------------
     ## unhighlight the Can't Do button
     #
     # @return None
     def _cantdo_unhighlight(self):
-        self._btn_cantdo['fg'] = 'darkgrey'
-        self._btn_cantdo['highlightbackground'] = 'white'
-        self._btn_cantdo['highlightthickness'] = 4
+        self._btn_cantdo['fg'] = 'black'
+        self._btn_cantdo['highlightbackground'] = 'lightgrey'
+        self._btn_cantdo['highlightthickness'] = 2
 
     # -------------------
     ## Create the Reason text area. The tester fills
@@ -206,10 +210,10 @@ class DlgManualAction(DlgBase):
                                              wrap=tk.WORD,  # wrap text on a word boundary
                                              height=5,  # lines
                                              width=self.col12_width,
-                                             fg='black',
-                                             bg='white',
                                              font=self.common_font,
-                                             highlightbackground='lightgrey', highlightthickness=1)
+                                             fg='black',
+                                             bg='lightgrey',
+                                             highlightbackground='black', highlightthickness=2)
         self._txt_reason.configure(state='disabled')  # initially, make it readonly
         self._txt_reason.focus()
         ## set callback for key release
@@ -250,7 +254,8 @@ class DlgManualAction(DlgBase):
     # @return None
     def _reason_disable(self):
         self._txt_reason['state'] = 'disabled'
-        self._txt_reason['fg'] = 'lightgrey'
+        self._txt_reason['fg'] = 'darkgrey'
+        self._txt_reason['bg'] = 'lightgrey'
 
     # -------------------
     ## enable the Reason text box
@@ -260,6 +265,7 @@ class DlgManualAction(DlgBase):
     def _reason_enable(self):
         self._txt_reason['state'] = 'normal'
         self._txt_reason['fg'] = 'black'
+        self._txt_reason['bg'] = 'white'
 
     # -------------------
     ## handle a dlg box click
@@ -342,7 +348,6 @@ class DlgManualAction(DlgBase):
             self._next_disable()
             self._set_message('red', 'Enter your initials (2 or 3 characters)')
         else:
-            self._reason_enable()
             self._done_enable()
             self._cantdo_enable()
             self._check_next()

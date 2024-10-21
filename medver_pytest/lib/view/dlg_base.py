@@ -11,12 +11,14 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     ## constant: height of the dialog box
     height = 650
     ## constant: holds font to use for btns and most text and entry widgets
-    common_font = ('Aerial', 12)
+    common_font = ('TkDefaultFont', 13)
+    ## constant: holds font to use for smaller areas
+    small_font = ('TkDefaultFont', 10, 'bold')
     ## constant: width of the first column for buttons
     col0_btn_width = 11  # characters
     ## constant: width of the first column for text widgets
     col0_txt_width = 14  # characters
-    ## concstant: width of col 1 and 2
+    ## constant: width of col 1 and 2
     col12_width = 27
 
     # -------------------
@@ -108,7 +110,7 @@ class DlgBase:  # pylint: disable=too-few-public-methods
         ## set callback for Delete Window
         self._dlg.protocol('WM_DELETE_WINDOW', self._disable_event)
 
-        self._dlg.config(bg='white')
+        self._dlg.config(bg='lightgrey')
         self._create_frame()
 
     # -------------------
@@ -165,7 +167,8 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     #
     # @return None
     def _create_frame(self):
-        self._frame = tk.Frame(self._dlg, bg='white')
+        self._frame = tk.Frame(self._dlg,
+                               bg='lightgrey')
         self._frame.pack(padx=1, pady=5)
         self._frame.grid_columnconfigure(0, weight=1)
 
@@ -188,9 +191,10 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     # @return None
     def _create_tester_initials(self, row, col):
         self._txt_tester_initials = tk.Entry(self._frame,
-                                             font=self.common_font,
                                              width=self.col0_txt_width,
-                                             fg='black', bg='white',
+                                             font=self.common_font,
+                                             bg='lightgrey',
+                                             fg='black',
                                              highlightbackground='black', highlightthickness=1
                                              )
         services.logger.user(f'tester initials: "{services.status.last_tester_initials}"')
@@ -219,12 +223,12 @@ class DlgBase:  # pylint: disable=too-few-public-methods
         self._lbl_tester_name = tk.Label(self._frame,
                                          text=self._tester_name,
                                          anchor='w',
-                                         font=self.common_font,
                                          width=self.col12_width,
                                          height=1,
-                                         bg='white',
-                                         highlightbackground='black', highlightthickness=1)
-        self._lbl_tester_name.grid(row=row, column=col, sticky='NSWE', columnspan=2)
+                                         font=self.common_font,
+                                         fg='black',
+                                         bg='lightgrey')
+        self._lbl_tester_name.grid(row=row, column=col, sticky='NSWE', columnspan=2, ipady=5)
 
     # -------------------
     ## handle an entry in the tester intial box
@@ -261,8 +265,10 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     def _create_empty_row(self, row):
         lbl = tk.Label(self._frame, text=' ',
                        width=0,
-                       fg='white', bg='white',
-                       highlightbackground='white', highlightthickness=1)
+                       font=self.common_font,
+                       fg='lightgrey',
+                       bg='lightgrey',
+                       highlightbackground='lightgrey', highlightthickness=1)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='W')
 
@@ -275,16 +281,15 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     # @param height  the height (in lines) of the lbl widget
     # @return None
     def _create_cell_lbl(self, text, row, col, height=1):
-        font = ('Aerial', 8, 'bold')
         lbl = tk.Label(self._frame,
                        text=text,
                        anchor='sw',
                        height=height,
-                       font=font,
                        width=self.col0_txt_width,
-                       fg='black', bg='white',
-                       highlightbackground='white', highlightthickness=1)
-        lbl.grid(row=row, column=col, sticky='SWE')
+                       font=self.small_font,
+                       fg='black',
+                       bg='lightgrey')
+        lbl.grid(row=row, column=col, sticky='EWS', pady=(5, 0), ipady=2)
 
     # -------------------
     ## btn that indicates the tester wants to abort the test
@@ -296,7 +301,9 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     def _create_abort_btn(self, row, col, fn_handle_click):
         btn = tk.Button(self._frame, text='Abort', command=fn_handle_click,
                         font=self.common_font,
-                        bg='red', fg='white', width=self.col0_btn_width)
+                        fg='black',
+                        bg='red',
+                        width=self.col0_btn_width)
         btn.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -310,9 +317,12 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     def _create_next_btn(self, row, col, fn_handle_click):
         # initially disabled
         self._btn_next = tk.Button(self._frame, text='Next', command=fn_handle_click,
-                                   font=self.common_font,
                                    state='disabled',
-                                   bg='blue', fg='white', width=self.col0_btn_width)
+                                   font=self.common_font,
+                                   fg='black',
+                                   bg='darkblue',
+                                   disabledforeground='lightgrey',
+                                   width=self.col0_btn_width)
         self._btn_next.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -339,10 +349,13 @@ class DlgBase:  # pylint: disable=too-few-public-methods
         self._lbl_message = tk.Label(self._frame,
                                      text=msg,
                                      anchor='center',
-                                     font=('Aerial', 9),
-                                     wraplength=self.width)
+                                     wraplength=self.width,
+                                     font=self.small_font,
+                                     fg='black',
+                                     bg='lightgrey',
+                                     highlightbackground='black', highlightthickness=1)
         self._set_message('black', 'Press Can\'t do or perform the action and press Done')
-        self._lbl_message.grid(row=row, column=0, sticky='NSWE', columnspan=3)
+        self._lbl_message.grid(row=row, column=0, sticky='NEW', columnspan=3, pady=(0, 5), ipady=10)
 
     # -------------------
     ## set the text of the message box
@@ -351,7 +364,4 @@ class DlgBase:  # pylint: disable=too-few-public-methods
     ## @param text   the text to display
     # @return None
     def _set_message(self, color, text):
-        self._lbl_message.config(text=text,
-                                 fg=color, bg='white',
-                                 width=52,
-                                 highlightbackground='black', highlightthickness=2)
+        self._lbl_message.config(text=text, fg=color)
