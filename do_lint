@@ -1,4 +1,5 @@
 #! /usr/bin/env bash
 
 source tools/xplat_utils/set_common.sh
+# repo ok:
 cmn_lint 'gen_both' '' "$1"

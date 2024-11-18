@@ -1,5 +1,6 @@
 #! /usr/bin/env bash
 
+# repo ok:
 # MEDVER_PYTEST_DEV=1
 pyexe="unset"
 cmn_mod_name="unset"
