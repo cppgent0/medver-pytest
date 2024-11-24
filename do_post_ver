@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-# Note: for medver-pytest only;
+# repo ok; for medver-pytest only;
 rm -rf out/ver
 mkdir -p out/ver
 cp out/iuv0/*.json out/ver/
