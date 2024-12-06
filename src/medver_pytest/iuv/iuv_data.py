@@ -1,7 +1,7 @@
 import json
 import os
 
-from medver_pytest.lib import services
+from .. import services
 
 
 # -------------------

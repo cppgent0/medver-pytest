@@ -4,10 +4,10 @@ import types
 
 import pytest
 
-from medver_pytest.lib import services
-from medver_pytest.lib.iuv.iuv_data import IUVData
-from medver_pytest.lib.iuv.iuv_requirements import IUVRequirements
-from medver_pytest.lib.stdout_logger import StdoutLogger as logger
+from .. import services
+from .iuv_data import IUVData
+from .iuv_requirements import IUVRequirements
+from ..stdout_logger import StdoutLogger as logger
 
 
 # -------------------

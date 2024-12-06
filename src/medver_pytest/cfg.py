@@ -110,9 +110,8 @@ class Cfg:
 
         if self.iuvmode:
             services.harness.init_iuv()
+            # coverage: iuvmode is only set during IUV and UT runs
             if self.cfg_path is None:
-                # coverage: iuvmode is only set during IUV and UT runs
-                # default to iuv/cfg0.json
                 self.cfg_path = os.path.join('iuv', 'cfg0.json')
 
         # if still not set, default to cfg.json

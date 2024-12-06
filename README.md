@@ -348,8 +348,8 @@ FAILURE: at test_sample.py(37)
    Expected (int)     : 1
    Actual   (int)     : 2
 test_sample.py:37 in test_0() -> pth.ver.verify_equal(1, 2, reqids='SRS-001')
-medver_pytest/lib/verifier.py:98 in verify_equal() -> self._handle_fail(rs)
-medver_pytest/lib/verifier.py:412 in _handle_fail() -> raise AssertionError(f'at {rs.location}{msg}')
+src/medver_pytest/verifier.py:98 in verify_equal() -> self._handle_fail(rs)
+src/medver_pytest/verifier.py:412 in _handle_fail() -> raise AssertionError(f'at {rs.location}{msg}')
 ```
 
 * The test_report.txt document shows some additional information:

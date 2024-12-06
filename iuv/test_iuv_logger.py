@@ -1,7 +1,6 @@
 import unittest
 
-from medver_pytest import pth
-from medver_pytest.lib import services
+from src.medver_pytest import pth, services
 
 
 # -------------------
@@ -14,7 +13,7 @@ class TestLogger(unittest.TestCase):
     # -------------------
     def setUp(self):
         services.cfg.cli_set('iuvmode', True)
-        pth.init_iuv()
+        pth.init()
         pth.iuv.init_each_test()
 
     # -------------------
@@ -24,7 +23,7 @@ class TestLogger(unittest.TestCase):
     # --------------------
     @classmethod
     def tearDownClass(cls):
-        pass
+        pth.term()
 
     # --------------------
     def test_1_logger(self):

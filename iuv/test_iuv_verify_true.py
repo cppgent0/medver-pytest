@@ -1,6 +1,6 @@
 import unittest
 
-from medver_pytest import pth
+from src.medver_pytest import pth, services
 
 
 # -------------------
@@ -9,10 +9,12 @@ class TestVerifyTrue(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
-        pth.init()
+        pass
 
     # -------------------
     def setUp(self):
+        services.cfg.cli_set('iuvmode', True)
+        pth.init()
         pth.iuv.init_each_test()
 
     # -------------------
@@ -53,7 +55,7 @@ class TestVerifyTrue(unittest.TestCase):
     # --------------------
     def test_1_verify_pass(self):
         pth.proto.protocol('tp-0202', 'test verify()')
-        pth.proto.step('verify - fail')
+        pth.proto.step('verify - pass')
 
         pth.ver.verify_true(True, reqids='MOCK-001')
 

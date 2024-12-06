@@ -4,7 +4,7 @@ import re
 
 import jsmin
 
-from medver_pytest.lib.stdout_logger import StdoutLogger as logger
+from ..stdout_logger import StdoutLogger as logger
 
 
 # -------------------

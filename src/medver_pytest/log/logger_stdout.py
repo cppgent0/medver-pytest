@@ -4,7 +4,7 @@ import sys
 
 # -------------------
 ## Holds all info for logging to stdout.
-# Normally used only when the logger is not avaialble or before it is configured
+# Normally used only when the logger is not available, or before it is configured
 class LoggerStdout:
     # -------------------
     ## initialize

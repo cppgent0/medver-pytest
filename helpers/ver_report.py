@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(1, os.path.join('.'))
 
-from medver_pytest import pth  # noqa
+from src.medver_pytest import pth  # noqa
 
 # generate the report
 pth.cfg.cli_parse()

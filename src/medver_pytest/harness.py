@@ -24,7 +24,7 @@ class PytestHarness:
 
         ## holds the IUV object when needed
         self.iuv = None
-        ## hplds reference to the protocol object
+        ## holds reference to the protocol object
         self.proto = None
         ## holds reference to the verifier object
         self.ver = None
@@ -35,7 +35,7 @@ class PytestHarness:
         services.cfg = Cfg()
 
     # -------------------
-    ## intialize IUV components
+    ## initialize IUV components
     #
     # @return None
     def init_iuv(self):
@@ -107,10 +107,14 @@ class PytestHarness:
     #
     # @return None
     def term(self):
-        services.proto.term()
-        services.trace.term()
-        services.summary.term()
-        services.storage.term()
+        if services.proto:
+            services.proto.term()
+        if services.trace:
+            services.trace.term()
+        if services.summary:
+            services.summary.term()
+        if services.storage:
+            services.storage.term()
 
     # -------------------
     ## run a report

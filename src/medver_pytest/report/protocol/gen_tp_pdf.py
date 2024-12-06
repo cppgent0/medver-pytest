@@ -31,7 +31,7 @@ class GenTpPdf(GenBasePdf, GenTpBase):
 
         self._init('pdf', protocols, do_results)
         # uncomment to debug:
-        # from medver_pytest.lib.stdout_logger import StdoutLogger as logger
+        # from .stdout_logger import StdoutLogger as logger
         # logger.dbg(f'protocols: {json.dumps(self._protocols, indent=2)}')
 
         self._doc_init(self._doc_path)

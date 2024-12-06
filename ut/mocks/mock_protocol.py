@@ -1,4 +1,4 @@
-from medver_pytest.lib import services
+from src.medver_pytest import services
 
 
 # -------------------

@@ -2,9 +2,8 @@ import os
 import sys
 import unittest
 
-from medver_pytest import pth
-from medver_pytest.lib import services
-from medver_pytest.lib.constants import Constants
+from src.medver_pytest import pth, services
+from src.medver_pytest.constants import Constants
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 
 
@@ -58,21 +57,21 @@ class TestReport(unittest.TestCase):
                 path = os.path.join(pth.cfg.outdir, f'{fname}.{ext}')
                 foundit = os.path.isfile(path)
                 if ext in exp and foundit:
-                    isthere = 'exists'
+                    is_there = 'exists'
                     passing = 'pass'
                 elif ext not in exp and not foundit:
-                    isthere = 'missing'
+                    is_there = 'missing'
                     passing = 'pass'
                 elif ext in exp and not foundit:
-                    isthere = 'missing'
+                    is_there = 'missing'
                     passing = 'fail'
                     ok = False
                 else:  # ext not in exp and foundit
-                    isthere = 'exists'
+                    is_there = 'exists'
                     passing = 'fail'
                     ok = False
 
-                logger.line(f'   checking: {isthere: <7} {passing: <4} {path}')
+                logger.line(f'   checking: {is_there: <7} {passing: <4} {path}')  # ext:{ext} exp:{exp}')
 
         self.assertTrue(ok)
 
@@ -84,7 +83,6 @@ class TestReport(unittest.TestCase):
         self._set_cli(0)
         pth.init(report_mode=True)
         pth.report()
-        pth.iuv.report()
         pth.term()
 
         pth.iuv.iuv_verify(False, pth.iuv.abort_called, 'IUV-014')
@@ -109,7 +107,7 @@ class TestReport(unittest.TestCase):
 
     # --------------------
     def test_2_report(self):
-        # === cfg2.json - tests pageno in all header and footer areas
+        # === cfg2.json - tests page# in all header and footer areas
         self.exp_files = ['docx', 'pdf', 'txt']
 
         self._set_cli(2)
@@ -125,8 +123,9 @@ class TestReport(unittest.TestCase):
         # === cfg3.json - gen only txt
         self.exp_files = ['txt']
 
-        self._set_cli(3)
+        path = self._set_cli(3)
         pth.init(report_mode=False)
+        pth.cfg.cfg_path = path
         pth.report()
         pth.term()
 

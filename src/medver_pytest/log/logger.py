@@ -20,7 +20,7 @@ class Logger:
         self._dts_last = None
 
     # -------------------
-    ## intialize
+    ## initialize
     #
     # @param fname   the file name to write to; default medver_pytest.log
     # @return None
@@ -91,7 +91,7 @@ class Logger:
     # @param tag   the prefix tag
     # @param msg   the message to write
     # @param so    if True, write to stdout
-    # @param raw   if True, write the line without the tag or timestemp
+    # @param raw   if True, write the line without the tag or timestamp
     # @return None
     def _write_line(self, tag, msg, so=False, raw=False):
         if self._dts_count == 0:

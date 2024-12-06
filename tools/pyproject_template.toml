@@ -47,12 +47,13 @@ license = { text = '$$license$$' }
 # 'Say Thanks!' = 'TODO http://saythanks.io/to/example'
 
 [tool.setuptools.packages.find]
-where = ['$$mod_dir_name$$']
-# exclude_package_data={'./test_dev_toml/lib': ['.gitignore']},
+# where = ['$$mod_dir_name$$']
+where = ['src']
 exclude = ['.gitignore']
 
 [tool.setuptools]
 include-package-data = true
+# package-dir = { '$$mod_name$$' = "$$mod_dir_name$$" }
 
 [build-system]
 requires = ['setuptools >=61.0']

@@ -30,7 +30,7 @@ class GenTpTxt(GenBaseTxt, GenTpBase):
     def gen(self):
         self._gen_init()
         # uncomment to debug:
-        # from medver_pytest.lib.stdout_logger import StdoutLogger as logger
+        # from .stdout_logger import StdoutLogger as logger
         # logger.dbg(f'protocols: {json.dumps(self._protocols, indent=2)}')
 
         # TODO add data from self._requirements = Requirements.fast_load()

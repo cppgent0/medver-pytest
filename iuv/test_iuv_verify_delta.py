@@ -1,6 +1,6 @@
 import unittest
 
-from medver_pytest import pth
+from src.medver_pytest import pth, services
 
 
 # -------------------
@@ -8,11 +8,14 @@ class TestVerifyDelta(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
-        pth.init()
+        pass
 
     # -------------------
     def setUp(self):
+        services.cfg.cli_set('iuvmode', True)
+        pth.init()
         pth.iuv.init_each_test()
+
         self.aborted = False
         self.exp_lines = []
 
@@ -124,6 +127,6 @@ class TestVerifyDelta(unittest.TestCase):
         # tolerance must be >= 0
         self.aborted = True
         self.exp_lines = [
-            'ERR  abort called: invalid rel_tolerance, must be >= 0; at test_iuv_verify_delta.py(129)',
+            'ERR  abort called: invalid rel_tolerance, must be >= 0; at test_iuv_verify_delta.py(132)',
         ]
         pth.ver.verify_delta_pct(1.0, 1.2, -1, reqids='MOCK-001')

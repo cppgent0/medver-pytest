@@ -1,6 +1,6 @@
 import unittest
 
-from medver_pytest import pth
+from src.medver_pytest import pth, services
 
 
 # -------------------
@@ -9,15 +9,17 @@ class TestFormatterDict(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
-        pth.init()
+        pass
 
     # -------------------
     def setUp(self):
+        services.cfg.cli_set('iuvmode', True)
+        pth.init()
         pth.iuv.init_each_test()
 
     # -------------------
     def tearDown(self):
-        pass
+        pth.term()
 
     # --------------------
     @classmethod

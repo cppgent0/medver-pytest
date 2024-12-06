@@ -1,8 +1,8 @@
 import unittest
 
-from medver_pytest.lib import services
-from medver_pytest.lib.result_formatter import ResultFormatter
-from medver_pytest.lib.result_summary import ResultSummary
+from src.medver_pytest import services
+from src.medver_pytest.result_formatter import ResultFormatter
+from src.medver_pytest.result_summary import ResultSummary
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 

@@ -1,7 +1,7 @@
 import unittest
 
-from medver_pytest.lib import services
-from medver_pytest.lib.harness import PytestHarness
+from src.medver_pytest import services
+from src.medver_pytest.harness import PytestHarness
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 

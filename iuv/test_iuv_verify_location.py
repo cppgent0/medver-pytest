@@ -2,7 +2,7 @@ import unittest
 
 from iuv.nested1.helper_nested1 import Nested1Helper
 from iuv.nested1.nested2.helper_nested2 import Nested2Helper
-from medver_pytest import pth
+from src.medver_pytest import pth, services
 
 
 # -------------------
@@ -11,10 +11,12 @@ class TestVerifyLocation(unittest.TestCase):
     # --------------------
     @classmethod
     def setUpClass(cls):
-        pth.init()
+        pass
 
     # -------------------
     def setUp(self):
+        services.cfg.cli_set('iuvmode', True)
+        pth.init()
         pth.iuv.init_each_test()
 
     # -------------------

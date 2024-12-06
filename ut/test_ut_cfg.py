@@ -2,8 +2,8 @@ import os
 import sys
 import unittest
 
-from medver_pytest.lib import services
-from medver_pytest.lib.cfg import Cfg
+from src.medver_pytest import services
+from src.medver_pytest.cfg import Cfg
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 

@@ -2,9 +2,9 @@ import datetime
 import os
 import unittest
 
-from medver_pytest.lib import services
-from medver_pytest.lib.cfg import Cfg
-from medver_pytest.lib.utils import Utils
+from src.medver_pytest import services
+from src.medver_pytest.cfg import Cfg
+from src.medver_pytest.utils import Utils
 from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 
