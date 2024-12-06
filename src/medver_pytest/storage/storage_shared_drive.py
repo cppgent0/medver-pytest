@@ -11,7 +11,7 @@ from .. import services
 class StorageSharedDrive(StorageFileBase):
     # -------------------
     ## constructor
-    def __init__(self):
+    def __init__(self):  # pylint: disable=useless-parent-delegation
         ## holds the path to the protocol json file
         super().__init__()
 
@@ -49,5 +49,5 @@ class StorageSharedDrive(StorageFileBase):
     # @param pattern  the pattern of files to match usually json files
     # @return None
     def _save_to_shared_folder(self, pattern):
-        for f in glob.glob(os.path.join(services.cfg.outdir, pattern)):
-            shutil.copy2(f, services.cfg.storage_shared_dir)
+        for fname in glob.glob(os.path.join(services.cfg.outdir, pattern)):
+            shutil.copy2(fname, services.cfg.storage_shared_dir)

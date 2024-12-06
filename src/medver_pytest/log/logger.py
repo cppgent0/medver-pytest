@@ -26,7 +26,7 @@ class Logger:
     # @return None
     def init(self, fname='medver_pytest.log'):
         path = os.path.join(services.cfg.outdir, fname)
-        self._fp = open(path, 'w')
+        self._fp = open(path, 'w', encoding='utf-8')  # pylint: disable=consider-using-with
 
     # -------------------
     ## write a "start" line with the given message

@@ -5,7 +5,7 @@ import inspect
 ## Mocks the Logger object
 class MockLogger:
     # -------------------
-    ## intialize
+    ## initialize
     def __init__(self):
         ## holds list of log lines gathered during UT
         self.lines = []

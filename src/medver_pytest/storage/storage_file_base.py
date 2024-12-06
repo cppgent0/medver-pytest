@@ -55,9 +55,9 @@ class StorageFileBase(Storage):
     # @return the protocol info
     def get_protocols(self):
         protocols = {}
-        for f in glob.glob(os.path.join(services.cfg.outdir, '*_protocol.json')):
-            with open(f, 'r', encoding='utf=8') as fp:
-                services.logger.ok(f'loading protocol file: {f}')
+        for fname in glob.glob(os.path.join(services.cfg.outdir, '*_protocol.json')):
+            with open(fname, 'r', encoding='utf=8') as fp:
+                services.logger.ok(f'loading protocol file: {fname}')
                 curr_protos = json.load(fp)
 
                 for proto_id, protocol in curr_protos.items():
@@ -90,8 +90,8 @@ class StorageFileBase(Storage):
     # @return the trace matrix info
     def get_trace(self):
         jlist = {}
-        for f in glob.glob(os.path.join(services.cfg.outdir, '*_trace.json')):
-            with open(f, 'r', encoding='utf=8') as fp:
+        for fname in glob.glob(os.path.join(services.cfg.outdir, '*_trace.json')):
+            with open(fname, 'r', encoding='utf=8') as fp:
                 items = json.load(fp)
 
                 # TODO callback into trace object
@@ -125,8 +125,8 @@ class StorageFileBase(Storage):
             'reqids': {},
             'protoids': {},
         }
-        for f in glob.glob(os.path.join(services.cfg.outdir, '*_summary.json')):
-            with open(f, 'r', encoding='utf=8') as fp:
+        for fname in glob.glob(os.path.join(services.cfg.outdir, '*_summary.json')):
+            with open(fname, 'r', encoding='utf=8') as fp:
                 items = json.load(fp)
 
                 # TODO callback into summary object

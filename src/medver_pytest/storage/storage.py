@@ -4,6 +4,8 @@ from abc import abstractmethod
 from .. import services
 
 
+# pylint: disable=cyclic-import
+
 # -------------------
 ## Abstract base class for storage functions
 class Storage(ABC):
@@ -15,14 +17,14 @@ class Storage(ABC):
     def factory(cls):
         if services.cfg.storage_type == 'local':
             from .storage_dev import StorageDev
-
             return StorageDev()
-        elif services.cfg.storage_type == 'shared':
-            from .storage_shared_drive import StorageSharedDrive
 
+        if services.cfg.storage_type == 'shared':
+            from .storage_shared_drive import StorageSharedDrive
             return StorageSharedDrive()
 
         services.abort(f'unknown storage type: {services.cfg.storage_type}')
+        return None  # for lint warning
 
     # -------------------
     ## (abstract) initialize
