@@ -25,7 +25,7 @@ summary is also generated indicating percentage of requirements
 that are complete, passing/failing etc.
 
 * See [Quick Start](https://arrizza.com/user-guide-quick-start) for information on using scripts.
-* See [xplat.cfg](https://arrizza.com/user-guide-xplat.cfg) to configure xplat.cfg file.
+* See [xplat.cfg](https://arrizza.com/user-guide-xplat-cfg) to configure xplat.cfg file.
 * See [xplat-utils submodule](https://arrizza.com/xplat-utils) for information on the submodule.
 
 ## Tutorial
