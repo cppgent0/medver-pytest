@@ -1,5 +1,5 @@
-* website: <https://arrizza.com/medver-pytest>
-* installation: see <https://arrizza.com/setup-common>
+* website: <https://arrizza.com/medver-pytest.html>
+* installation: see <https://arrizza.com/setup-common.html>
 
 ## Summary
 
