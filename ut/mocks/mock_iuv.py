@@ -13,9 +13,6 @@ class MockIuv:
     # @param msg (ignored)
     # @return None
     def print(self, msg):  # print okay
-        # uncomment to debug
-        # from tools.xplat_utils.utils_logger import UtilsLogger as logger
-        # logger.dbg(f'MockIUV: print: {msg}')
         pass
 
     # -------------------

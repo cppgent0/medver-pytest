@@ -19,6 +19,7 @@ dependencies = [
     'pytest-check',
     'python-docx',
     'reportlab',
+    'falcon-logger',
 ]
 
 # common values

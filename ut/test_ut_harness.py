@@ -2,7 +2,6 @@ import unittest
 
 from src.medver_pytest import services
 from src.medver_pytest.harness import PytestHarness
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 
 
@@ -16,7 +15,7 @@ class TestUtHarness(unittest.TestCase):
 
     # -------------------
     def setUp(self):
-        logger.line('')
+        print('')
 
     # -------------------
     def tearDown(self):

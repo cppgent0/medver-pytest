@@ -3,7 +3,6 @@ import unittest
 
 from src.medver_pytest import services
 from src.medver_pytest.cfg import Cfg
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_iuv import MockIuv
 from ut.mocks.mock_logger import MockLogger
 
@@ -18,7 +17,7 @@ class TestUtPageDetails(unittest.TestCase):
 
     # -------------------
     def setUp(self):
-        logger.line('')
+        print('')
         services.logger = MockLogger()
         services.cfg.iuvmode = True
         services.harness.iuv = MockIuv()

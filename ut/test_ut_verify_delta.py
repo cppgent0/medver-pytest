@@ -2,7 +2,6 @@ import unittest
 
 from src.medver_pytest import services
 from src.medver_pytest.verifier import Verifier
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_iuv import MockIuv
 from ut.mocks.mock_protocol import MockProtocol
 
@@ -17,7 +16,7 @@ class TestUtVerifyDelta(unittest.TestCase):
 
     # -------------------
     def setUp(self):
-        logger.line('')
+        print('')
         _ = MockProtocol()
         services.cfg.iuvmode = True
         services.harness.iuv = MockIuv()
@@ -149,7 +148,7 @@ class TestUtVerifyDelta(unittest.TestCase):
         # val1 = abs(actual - expected)
         # val2 = abs((rel_tolerance / 100.0) * expected)
         # ok = val1 <= val2
-        # logger.dbg(f'{str(fn.__name__): <23} {str(ok): <5} {exp_result: <4} {val1: >4} {val2: >4}')
+        # print(f'DBG {str(fn.__name__): <23} {str(ok): <5} {exp_result: <4} {val1: >4} {val2: >4}')
         fn(expected, actual, rel_tolerance)
 
         self.assertEqual(1, len(services.proto.ut_results))

@@ -2,9 +2,12 @@ import os
 import sys
 import unittest
 
+from falcon_logger import FalconLogger
+
 from src.medver_pytest import pth, services
 from src.medver_pytest.constants import Constants
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
+
+logger = FalconLogger()
 
 
 # -------------------

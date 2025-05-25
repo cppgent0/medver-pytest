@@ -4,7 +4,6 @@ import unittest
 from src.medver_pytest import services
 from src.medver_pytest.cfg import Cfg
 from src.medver_pytest.requirements import Requirements
-from tools.xplat_utils.utils_logger import UtilsLogger as logger
 from ut.mocks.mock_logger import MockLogger
 
 
@@ -17,7 +16,7 @@ class TestUtRequirements(unittest.TestCase):
 
     # -------------------
     def setUp(self):
-        logger.line('')
+        print('')
         services.logger = MockLogger()
 
     # -------------------
