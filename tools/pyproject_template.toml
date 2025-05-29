@@ -9,7 +9,8 @@ classifiers = [
     'Framework :: Pytest',
     'Topic :: Software Development :: Testing :: Acceptance',
     'Intended Audience :: Developers',
-    'Programming Language :: Python :: 3.9',
+    'Programming Language :: Python :: 3.10',
+    'Programming Language :: Python :: 3.12',
 ]
 # additional packages to install
 dependencies = [
