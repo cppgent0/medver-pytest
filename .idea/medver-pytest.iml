@@ -12,7 +12,7 @@
       <excludeFolder url="file://$MODULE_DIR$/src/medver_pytest.egg-info" />
       <excludeFolder url="file://$MODULE_DIR$/tools/xplat_utils" />
     </content>
-    <orderEntry type="jdk" jdkName="Python 3.10 (medver-pytest)" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="Python 3.12 virtualenv at ~/projects/web/medver/medver-pytest/venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
