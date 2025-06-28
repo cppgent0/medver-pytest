@@ -22,6 +22,11 @@
             "num_runs": 3,
             "run_date": "2025-06-21",
             "cov_pct": "75%"
+        },
+        "macOS 15.5, Python 3.12": {
+            "num_runs": 3,
+            "run_date": "2025-06-26",
+            "cov_pct": "75%"
         }
     },
     "rpi": {}
