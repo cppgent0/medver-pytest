@@ -55,6 +55,7 @@ cmn_main_setup iuv
 cmn_run_setup
 local_run_setup
 cmn_gen_files 'gen_both' ''
+cmn_gen_setup_cfg
 run_verification "$@"
 run_report
 cmn_coverage_run
