@@ -207,7 +207,7 @@ class IUV:
                                  tb_lasti=frame.f_lasti,
                                  tb_lineno=frame.f_lineno)
 
-        location = f'{tb.tb_frame.f_code.co_filename}({tb.tb_frame.f_lineno})'
+        location = f'{tb.tb_frame.f_code.co_filename}({tb.tb_frame.f_lineno})'  # pylint: disable=no-member
         return tb, location
 
     # -------------------
