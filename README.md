@@ -1,5 +1,5 @@
-* website: <https://arrizza.com/medver-pytest.html>
-* installation: see <https://arrizza.com/setup-common.html>
+* website: [Website](https://arrizza.com/medver-pytest.html)
+* installation: [Common Setup](https://arrizza.com/setup-common.html)
 
 ## Summary
 
@@ -31,7 +31,7 @@ that are complete, passing/failing etc.
 ## Tutorial
 
 A tutorial with sample verification scripts for a (simulated!) IV pump is
-here <https://arrizza.com/medver-pytest-tutorial>.
+here [medver pytest tutortial](https://arrizza.com/medver-pytest-tutorial).
 There is a User Guide with full details there.
 
 The tutorial repo is used to help develop medver-pytest and
@@ -45,8 +45,8 @@ and reviewed.
 There are also a few other repos that have used medver-pytest, again for proof-of-concept
 and comprehensive set of useful functions:
 
-* <https://bitbucket.org/arrizza-public/socket-oneline/src/master/>
-* <https://bitbucket.org/arrizza-public/gui-api-tkinter/src/master/>
+* [socket-online source](https://bitbucket.org/arrizza-public/socket-oneline/src/master)
+* [gui-api-tkinter source](https://bitbucket.org/arrizza-public/gui-api-tkinter/src/master)
 
 ## Usage
 
@@ -54,7 +54,8 @@ and comprehensive set of useful functions:
 pip install medver-pytest
 ```
 
-* See the tutorial repo <https://bitbucket.org/arrizza-public/medver-pytest-tutorial/src/master/>
+* See the tutorial repo 
+  [medver-pytest-tutorial source](https://bitbucket.org/arrizza-public/medver-pytest-tutorial/src/master)
   for full instructions on how to use medver-pytest
 
 * See User Guide.docx in the medver-pytest-tutorial repo for additional details
