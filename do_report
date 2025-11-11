@@ -39,7 +39,7 @@ cmn_main_setup do_report
 local_main_setup
 cmn_run_setup
 local_run_setup
-cmn_gen_files 'gen_both' ''
+cmn_gen_files 'gen_constants' ''
 
 run_report "$@"
 

@@ -5,7 +5,6 @@ import re
 import jsmin
 
 from . import services
-from .build_info import BuildInfo
 from .cli import Cli
 from .constants import Constants
 from .report.common.page_info import PageInfo
@@ -154,11 +153,6 @@ class Cfg:
             self._log_attr(name, val)
 
         services.logger.line(f"  {'medver-pytest Version': <20}: {Constants.version}")
-        services.logger.line(f"  {'git SHA': <20}: {BuildInfo.git_sha}")
-        services.logger.line(f"  {'git Branch': <20}: {BuildInfo.git_branch}")
-        services.logger.line(f"  {'git Uncommitted': <20}: {BuildInfo.git_uncommitted}")
-        services.logger.line(f"  {'git Unpushed': <20}: {BuildInfo.git_unpushed}")
-
         services.logger.line('')
 
     # -------------------

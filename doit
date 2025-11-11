@@ -58,7 +58,7 @@ local_main_setup
 cmn_run_setup
 cmn_clean_out ver
 local_run_setup
-cmn_gen_files 'gen_both' ''
+cmn_gen_files 'gen_constants' ''
 
 if [ "$1" = "all" ] ; then
   run_it
