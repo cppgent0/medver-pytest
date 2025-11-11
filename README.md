@@ -121,7 +121,7 @@ source set_env.sh
 source "${pybin}/activate"
 # ... skip ...
 $pyexe helpers/ver_report.py
-````
+```
 
 ## Report Output
 
