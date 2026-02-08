@@ -1,19 +1,10 @@
 import reportlab.lib.pagesizes
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.enums import TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
 from reportlab.lib.pagesizes import landscape
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.styles import getSampleStyleSheet
-from reportlab.lib.units import cm
-from reportlab.lib.units import inch
-from reportlab.platypus import Frame
-from reportlab.platypus import PageTemplate
-from reportlab.platypus import Paragraph
-from reportlab.platypus import SimpleDocTemplate
-from reportlab.platypus import Table
-from reportlab.platypus import TableStyle
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import cm, inch
+from reportlab.platypus import Frame, PageTemplate, Paragraph, SimpleDocTemplate, Table, TableStyle
 
 from ... import services
 from ...constants import Constants
@@ -23,7 +14,6 @@ from ...utils import Utils
 # -------------------
 ## Base class for generating a PDF
 class GenBasePdf:  # pylint: disable=too-few-public-methods
-
     # -------------------
     ## constructor
     def __init__(self):
@@ -52,22 +42,24 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
             return
 
         if services.cfg.page_info.orientation == 'portrait':
-            self._doc = SimpleDocTemplate(path,
-                                          pagesize=psize,
-                                          leftMargin=0.5 * inch,
-                                          rightMargin=0.5 * inch,
-                                          topMargin=0.75 * inch,
-                                          bottomMargin=1.0 * inch,
-                                          )
+            self._doc = SimpleDocTemplate(
+                path,
+                pagesize=psize,
+                leftMargin=0.5 * inch,
+                rightMargin=0.5 * inch,
+                topMargin=0.75 * inch,
+                bottomMargin=1.0 * inch,
+            )
         else:
             # landscape
-            self._doc = SimpleDocTemplate(path,
-                                          pagesize=landscape(psize),
-                                          leftMargin=0.5 * inch,
-                                          rightMargin=0.5 * inch,
-                                          topMargin=0.75 * inch,
-                                          bottomMargin=1.0 * inch,
-                                          )
+            self._doc = SimpleDocTemplate(
+                path,
+                pagesize=landscape(psize),
+                leftMargin=0.5 * inch,
+                rightMargin=0.5 * inch,
+                topMargin=0.75 * inch,
+                bottomMargin=1.0 * inch,
+            )
 
         self._style_sheet = getSampleStyleSheet()
         # set the overall font sizes
@@ -75,41 +67,28 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
         self._style_sheet['Normal'].fontSize = 8
         # BodyText is used for all others
         self._style_sheet['BodyText'].fontSize = 8
-        self._style_sheet.add(ParagraphStyle(name='ExtraSpace',
-                                             parent=self._style_sheet['Normal'],
-                                             alignment=TA_LEFT,
-                                             spaceAfter=5))
-        self._style_sheet.add(ParagraphStyle(name='LeftPara',
-                                             parent=self._style_sheet['Normal'],
-                                             alignment=TA_LEFT))
-        self._style_sheet.add(ParagraphStyle(name='CenterPara',
-                                             parent=self._style_sheet['Normal'],
-                                             alignment=TA_CENTER))
-        self._style_sheet.add(ParagraphStyle(name='RightPara',
-                                             parent=self._style_sheet['Normal'],
-                                             alignment=TA_RIGHT))
+        self._style_sheet.add(ParagraphStyle(name='ExtraSpace', parent=self._style_sheet['Normal'], alignment=TA_LEFT, spaceAfter=5))
+        self._style_sheet.add(ParagraphStyle(name='LeftPara', parent=self._style_sheet['Normal'], alignment=TA_LEFT))
+        self._style_sheet.add(ParagraphStyle(name='CenterPara', parent=self._style_sheet['Normal'], alignment=TA_CENTER))
+        self._style_sheet.add(ParagraphStyle(name='RightPara', parent=self._style_sheet['Normal'], alignment=TA_RIGHT))
 
         if services.cfg.page_info.orientation == 'portrait':
-            self._style_sheet.add(ParagraphStyle(name='Mono',
-                                                 parent=self._style_sheet['BodyText'],
-                                                 alignment=TA_LEFT,
-                                                 fontName='Courier-Bold',
-                                                 fontSize=6
-                                                 ))
+            self._style_sheet.add(
+                ParagraphStyle(name='Mono', parent=self._style_sheet['BodyText'], alignment=TA_LEFT, fontName='Courier-Bold', fontSize=6)
+            )
         else:
-            self._style_sheet.add(ParagraphStyle(name='Mono',
-                                                 parent=self._style_sheet['BodyText'],
-                                                 alignment=TA_LEFT,
-                                                 fontName='Courier-Bold',
-                                                 fontSize=6
-                                                 ))
+            self._style_sheet.add(
+                ParagraphStyle(name='Mono', parent=self._style_sheet['BodyText'], alignment=TA_LEFT, fontName='Courier-Bold', fontSize=6)
+            )
 
         self._elements = []
-        frameh = Frame(self._doc.leftMargin,  # pylint: disable=no-member
-                       self._doc.bottomMargin,  # pylint: disable=no-member
-                       self._doc.width,
-                       self._doc.height - 2 * cm,
-                       id='normal')
+        frameh = Frame(
+            self._doc.leftMargin,  # pylint: disable=no-member
+            self._doc.bottomMargin,  # pylint: disable=no-member
+            self._doc.width,
+            self._doc.height - 2 * cm,
+            id='normal',
+        )
         pt = PageTemplate(id='test', frames=[frameh], onPage=self._header_and_footer)
         self._doc.addPageTemplates([pt])
 
@@ -133,40 +112,43 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
         canvas.saveState()
         edge_width = 1.75 * inch
         if services.cfg.page_info.orientation == 'portrait':
-            t = Table([self._get_data('header', canvas)],
-                      # should add to 7.5"
-                      colWidths=[
-                          edge_width,  # left
-                          4.00 * inch,  # middle
-                          edge_width,  # right
-                      ],  # noqa
-                      spaceBefore=0.1,
-                      spaceAfter=0.1,
-                      rowHeights=0.5 * inch,
-                      )
+            t = Table(
+                [self._get_data('header', canvas)],
+                # should add to 7.5"
+                colWidths=[
+                    edge_width,  # left
+                    4.00 * inch,  # middle
+                    edge_width,  # right
+                ],  # noqa
+                spaceBefore=0.1,
+                spaceAfter=0.1,
+                rowHeights=0.5 * inch,
+            )
         else:
-            t = Table([self._get_data('header', canvas)],
-                      # should add to 10"
-                      colWidths=[
-                          edge_width,  # left
-                          6.50 * inch,  # middle
-                          edge_width,  # right
-                      ],  # noqa
-                      spaceBefore=0.1,
-                      spaceAfter=0.1,
-                      rowHeights=0.5 * inch,
-                      )
+            t = Table(
+                [self._get_data('header', canvas)],
+                # should add to 10"
+                colWidths=[
+                    edge_width,  # left
+                    6.50 * inch,  # middle
+                    edge_width,  # right
+                ],  # noqa
+                spaceBefore=0.1,
+                spaceAfter=0.1,
+                rowHeights=0.5 * inch,
+            )
 
-        t.setStyle(TableStyle(
-            [
-                # border below only
-                ('LINEBELOW', (0, 0), (-1, -1), 0.25, colors.black),
-                # uncomment to get field delimiters in headers/footers
-                # ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # border below only
+                    ('LINEBELOW', (0, 0), (-1, -1), 0.25, colors.black),
+                    # uncomment to get field delimiters in headers/footers
+                    # ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ]
+            )
+        )
 
         _, height = t.wrap(doc.width, doc.topMargin)
         t.drawOn(canvas, doc.leftMargin, doc.height + doc.bottomMargin + doc.topMargin - height)
@@ -183,39 +165,42 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
 
         edge_width = 1.75 * inch
         if services.cfg.page_info.orientation == 'portrait':
-            t = Table([self._get_data('footer', canvas)],
-                      # should add to 7.5"
-                      colWidths=[
-                          edge_width,  # left
-                          4.00 * inch,  # middle
-                          edge_width,  # right
-                      ],  # noqa
-                      spaceBefore=0.0,
-                      spaceAfter=0.0,
-                      )
+            t = Table(
+                [self._get_data('footer', canvas)],
+                # should add to 7.5"
+                colWidths=[
+                    edge_width,  # left
+                    4.00 * inch,  # middle
+                    edge_width,  # right
+                ],  # noqa
+                spaceBefore=0.0,
+                spaceAfter=0.0,
+            )
         else:
-            t = Table([self._get_data('footer', canvas)],
-                      # should add to 10"
-                      colWidths=[
-                          edge_width,  # left
-                          6.50 * inch,  # middle
-                          edge_width,  # right
-                      ],  # noqa
-                      spaceBefore=0.1,
-                      spaceAfter=0.1,
-                      rowHeights=0.5 * inch,
-                      )
+            t = Table(
+                [self._get_data('footer', canvas)],
+                # should add to 10"
+                colWidths=[
+                    edge_width,  # left
+                    6.50 * inch,  # middle
+                    edge_width,  # right
+                ],  # noqa
+                spaceBefore=0.1,
+                spaceAfter=0.1,
+                rowHeights=0.5 * inch,
+            )
 
-        t.setStyle(TableStyle(
-            [
-                # border below only
-                ('LINEABOVE', (0, 0), (-1, -1), 0.25, colors.black),
-                # uncomment to get field delimiters in headers/footers
-                # ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # border below only
+                    ('LINEABOVE', (0, 0), (-1, -1), 0.25, colors.black),
+                    # uncomment to get field delimiters in headers/footers
+                    # ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+                ]
+            )
+        )
 
         _, height = t.wrap(doc.width, doc.bottomMargin)
         t.drawOn(canvas, doc.leftMargin, height)
@@ -252,9 +237,7 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
     #
     # @return None
     def _build(self):
-        self._doc.build(self._elements,
-                        onFirstPage=self._header_and_footer,
-                        onLaterPages=self._header_and_footer)
+        self._doc.build(self._elements, onFirstPage=self._header_and_footer, onLaterPages=self._header_and_footer)
 
     # -------------------
     ## generate test run information
@@ -264,20 +247,20 @@ class GenBasePdf:  # pylint: disable=too-few-public-methods
         para = Paragraph('<b>Test Run Details</b>', self._style_sheet['BodyText'])
         self._elements.append(para)
 
-        line = f"{'Test Run Type': <20}: {services.cfg.test_run_type}"
+        line = f'{"Test Run Type": <20}: {services.cfg.test_run_type}'
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)
 
-        line = f"{'Test Run ID': <20}: {services.cfg.test_run_id}"
+        line = f'{"Test Run ID": <20}: {services.cfg.test_run_id}'
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)
 
         dts = Utils.get_dts(use_cfg_fmt=True)
-        line = f"{'Document Generated': <20}: {dts}"
+        line = f'{"Document Generated": <20}: {dts}'
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)
 
-        line = f"{'medver-pytest version'}: v{Constants.version}"
+        line = f'{"medver-pytest version"}: v{Constants.version}'
         para = Paragraph(line, bulletText='\u2022')
         self._elements.append(para)
 

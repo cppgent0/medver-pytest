@@ -10,7 +10,6 @@ from ut.mocks.mock_logger import MockLogger
 
 # -------------------
 class TestUtUtils(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

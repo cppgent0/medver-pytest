@@ -1,9 +1,9 @@
 import os
 
-from .gen_summary_base import GenSummaryBase
-from ..common.gen_base_txt import GenBaseTxt
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_txt import GenBaseTxt
+from .gen_summary_base import GenSummaryBase
 
 
 # -------------------

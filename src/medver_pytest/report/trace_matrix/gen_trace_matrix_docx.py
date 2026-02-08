@@ -3,10 +3,10 @@ import os
 from docx import Document
 from docx.shared import Inches
 
-from .gen_trace_matrix_base import GenTraceMatrixBase
-from ..common.gen_base_docx import GenBaseDocx
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_docx import GenBaseDocx
+from .gen_trace_matrix_base import GenTraceMatrixBase
 
 
 # -------------------

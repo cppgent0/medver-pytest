@@ -9,7 +9,6 @@ from ut.mocks.mock_logger import MockLogger
 
 # -------------------
 class TestUtCfg(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -181,10 +180,8 @@ class TestUtCfg(unittest.TestCase):
         self.assertEqual(10, len(services.logger.lines))
         self.assertEqual('err:cfg_path is None; must be a valid path to a cfg json file', services.logger.lines[0])
         self.assertEqual('err:outdir is not a valid dir; does it exist?: missing', services.logger.lines[1])
-        self.assertEqual('err:storage_type can only be [\'local\', \'shared\'], found: bad_storage',
-                         services.logger.lines[2])
-        self.assertEqual('err:test_run_type can only be [\'formal\', \'dryrun\', \'dev\'], found: bad_type',
-                         services.logger.lines[3])
+        self.assertEqual("err:storage_type can only be ['local', 'shared'], found: bad_storage", services.logger.lines[2])
+        self.assertEqual("err:test_run_type can only be ['formal', 'dryrun', 'dev'], found: bad_type", services.logger.lines[3])
         self.assertEqual('err:test_run_id is None; must be a valid test run id', services.logger.lines[4])
         self.assertEqual('err:dts_format is None; must be a valid DTS format', services.logger.lines[5])
         self.assertEqual('err:use_utc is None; must be True or False', services.logger.lines[6])
@@ -206,8 +203,7 @@ class TestUtCfg(unittest.TestCase):
 
         cfg._check()  # pylint: disable=protected-access
         self.assertEqual(3, len(services.logger.lines))
-        self.assertEqual('err:storage_shared_dir is not a valid dir; does it exist?: missing2',
-                         services.logger.lines[0])
+        self.assertEqual('err:storage_shared_dir is not a valid dir; does it exist?: missing2', services.logger.lines[0])
 
         self.assertEqual('err:abort called: cfg error found', services.logger.lines[1])
         self.assertEqual('err:ut: cfg error found', services.logger.lines[2])
@@ -225,8 +221,7 @@ class TestUtCfg(unittest.TestCase):
 
         cfg._check()  # pylint: disable=protected-access
         self.assertEqual(3, len(services.logger.lines))
-        self.assertEqual('err:report_types can only be [\'txt\', \'pdf\', \'docx\', \'min-html\'], found: bad',
-                         services.logger.lines[0])
+        self.assertEqual("err:report_types can only be ['txt', 'pdf', 'docx', 'min-html'], found: bad", services.logger.lines[0])
 
         self.assertEqual('err:abort called: cfg error found', services.logger.lines[1])
         self.assertEqual('err:ut: cfg error found', services.logger.lines[2])

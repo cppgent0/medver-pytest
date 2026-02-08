@@ -3,8 +3,8 @@ import json
 import os
 from collections import OrderedDict
 
-from .storage import Storage
 from .. import services
+from .storage import Storage
 
 
 # -------------------

@@ -156,7 +156,7 @@ class ResultSummary(dict):
             prefix = 'does not match'
         else:
             prefix = 'matches'
-        self.expected_formatted = f'{prefix} r\'{str(val)}\''
+        self.expected_formatted = f"{prefix} r'{str(val)}'"
 
     # -------------------
     ## generate a formatted version of the given delta
@@ -221,7 +221,7 @@ class ResultSummary(dict):
             return f'0x{val:08X}'
 
         if original_type == 'str':
-            val = bytes(val, "utf-8")
+            val = bytes(val, 'utf-8')
 
         if original_type in ['bytes', 'bytearray', 'str']:
             msg = ''

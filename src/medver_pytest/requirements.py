@@ -91,15 +91,9 @@ class Requirements:
             return
 
         if self._is_found:
-            self._requirements[req_id] = {
-                'tester': 'invalid',
-                'desc': f'{req_id} not found in {services.cfg.reqmt_json_path}'
-            }
+            self._requirements[req_id] = {'tester': 'invalid', 'desc': f'{req_id} not found in {services.cfg.reqmt_json_path}'}
         else:
-            self._requirements[req_id] = {
-                'tester': 'auto',
-                'desc': 'N/A'
-            }
+            self._requirements[req_id] = {'tester': 'auto', 'desc': 'N/A'}
 
     # -------------------
     ## load the json file

@@ -7,7 +7,6 @@ from ...utils import Utils
 ## Base class for generating an HTML with no meta, style, etc, tags
 # useful for embedding the html into other HTML files
 class GenBaseMinHtml:  # pylint: disable=too-few-public-methods
-
     # -------------------
     ## constructor
     def __init__(self):

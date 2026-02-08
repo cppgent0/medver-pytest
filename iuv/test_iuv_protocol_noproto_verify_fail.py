@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestProtocolNoProtoVerifyFail(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -31,8 +30,9 @@ class TestProtocolNoProtoVerifyFail(unittest.TestCase):
 
         pth.iuv.iuv_verify(1, len(pth.iuv.logger_lines), reqids='IUV-014')
         i = 0
-        pth.iuv.iuv_verify('ERR  abort called: add_result(): missing pth.proto.protocol(), exiting',
-                           pth.iuv.logger_lines[i], reqids='IUV-014')
+        pth.iuv.iuv_verify(
+            'ERR  abort called: add_result(): missing pth.proto.protocol(), exiting', pth.iuv.logger_lines[i], reqids='IUV-014'
+        )
         i += 1
         pth.iuv.iuv_verify(i, len(pth.iuv.logger_lines), reqids='IUV-014')
 

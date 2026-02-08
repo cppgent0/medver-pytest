@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestFormatterDict(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -52,8 +51,8 @@ class TestFormatterDict(unittest.TestCase):
         pth.iuv.iuv_verify(None, formatter, 'IUV-022')
 
         pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
-        pth.iuv.iuv_verify('Expected (dict)    : {\'test\': 1}', pth.iuv.stdout_lines[0], 'IUV-061')
-        pth.iuv.iuv_verify('Actual   (dict)    : {\'test\': 3}', pth.iuv.stdout_lines[1], 'IUV-061')
+        pth.iuv.iuv_verify("Expected (dict)    : {'test': 1}", pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify("Actual   (dict)    : {'test': 3}", pth.iuv.stdout_lines[1], 'IUV-061')
 
     # --------------------
     def test_1_no_formatting_dict_pass(self):

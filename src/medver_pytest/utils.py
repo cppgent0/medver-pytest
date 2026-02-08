@@ -8,7 +8,6 @@ from . import services
 # -------------------
 ## holds various utility functions
 class Utils:
-
     # -------------------
     ## gets the location of the caller
     #

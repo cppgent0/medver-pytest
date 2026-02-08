@@ -7,7 +7,6 @@ from ut.mocks.mock_logger import MockLogger
 
 # -------------------
 class TestUtHarness(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

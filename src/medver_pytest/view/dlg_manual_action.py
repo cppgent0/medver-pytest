@@ -1,8 +1,8 @@
 import tkinter as tk
 import tkinter.scrolledtext as tkst
 
-from .dlg_base import DlgBase
 from .. import services
+from .dlg_base import DlgBase
 
 
 # -------------------
@@ -56,7 +56,7 @@ class DlgManualAction(DlgBase):
     # @return None
     def _show_dlg_manual_action(self, title, action):
         row = 0
-        msg = 'Press Can\'t do or perform the action and press Done'
+        msg = "Press Can't do or perform the action and press Done"
         row = self._dlg_common_first(row, title, msg, self._ensure_initials)
 
         row += 1
@@ -78,9 +78,7 @@ class DlgManualAction(DlgBase):
         self._create_reason(row, 0)
 
         ## set callbacks for click and ensure initials
-        self._dlg_common_last(row,
-                              self._handle_click,
-                              self._ensure_initials)
+        self._dlg_common_last(row, self._handle_click, self._ensure_initials)
 
     # -------------------
     ## the action for the tester to perform
@@ -89,14 +87,17 @@ class DlgManualAction(DlgBase):
     # @param action_desc  the tester action needed for the current protocol step
     # @return None
     def _create_action_desc(self, row, action_desc):
-        lbl = tkst.ScrolledText(self._frame,
-                                wrap=tk.WORD,  # wrap text on a word boundary
-                                height=5,  # lines
-                                width=self.col0_txt_width,
-                                font=self.common_font,
-                                fg='black',
-                                bg='lightgrey',
-                                highlightbackground='black', highlightthickness=2)
+        lbl = tkst.ScrolledText(
+            self._frame,
+            wrap=tk.WORD,  # wrap text on a word boundary
+            height=5,  # lines
+            width=self.col0_txt_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         lbl.insert(1.0, action_desc)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='WE', columnspan=3)
@@ -107,14 +108,18 @@ class DlgManualAction(DlgBase):
     # @param row     the row to place it in
     # @return None
     def _create_done_btn(self, row):
-        self._btn_done = tk.Button(self._frame, text='Done',
-                                   command=lambda: self._handle_click('done'),
-                                   width=self.col0_btn_width,
-                                   font=self.common_font,
-                                   fg='black',
-                                   bg='lightgreen',
-                                   disabledforeground='lightgrey',
-                                   highlightbackground='black', highlightthickness=2)
+        self._btn_done = tk.Button(
+            self._frame,
+            text='Done',
+            command=lambda: self._handle_click('done'),
+            width=self.col0_btn_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgreen',
+            disabledforeground='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         self._btn_done.grid(row=row, column=0, sticky='W')
 
     # -------------------
@@ -152,14 +157,18 @@ class DlgManualAction(DlgBase):
     # @param col     the column to place it in
     # @return None
     def _create_cantdo_btn(self, row, col):
-        self._btn_cantdo = tk.Button(self._frame, text='Can\'t Do',
-                                     command=lambda: self._handle_click('cantdo'),
-                                     width=self.col0_btn_width,
-                                     font=self.common_font,
-                                     fg='black',
-                                     bg='gold',
-                                     disabledforeground='lightgrey',
-                                     highlightbackground='black', highlightthickness=2)
+        self._btn_cantdo = tk.Button(
+            self._frame,
+            text="Can't Do",
+            command=lambda: self._handle_click('cantdo'),
+            width=self.col0_btn_width,
+            font=self.common_font,
+            fg='black',
+            bg='gold',
+            disabledforeground='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         self._btn_cantdo.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -198,14 +207,17 @@ class DlgManualAction(DlgBase):
     # @param col     the column to place it in
     # @return None
     def _create_reason(self, row, col):
-        self._txt_reason = tkst.ScrolledText(self._frame,
-                                             wrap=tk.WORD,  # wrap text on a word boundary
-                                             height=5,  # lines
-                                             width=self.col12_width,
-                                             font=self.common_font,
-                                             fg='black',
-                                             bg='lightgrey',
-                                             highlightbackground='black', highlightthickness=2)
+        self._txt_reason = tkst.ScrolledText(
+            self._frame,
+            wrap=tk.WORD,  # wrap text on a word boundary
+            height=5,  # lines
+            width=self.col12_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         self._txt_reason.configure(state='disabled')  # initially, make it readonly
         self._txt_reason.focus()
         ## set callback for key release
@@ -305,26 +317,28 @@ class DlgManualAction(DlgBase):
         ok = False
         if self._return_value == 'initial' and not self._reason_entered:
             self._next_disable()
-            self._set_message('red', 'Perform step action, then Press Done or Press Can\'t Do')
+            self._set_message('red', "Perform step action, then Press Done or Press Can't Do")
         elif self._return_value == 'initial' and self._reason_entered:
             self._next_disable()
             # assume that if a value was entered in Reason, the action can't be done
-            self._set_message('red', 'Check Reason, press Can\'t Do, and then press Next')
+            self._set_message('red', "Check Reason, press Can't Do, and then press Next")
         elif self._return_value == 'cantdo' and self._reason_is_wrong():
             self._next_disable()
             self._set_message('red', 'Reason is too short. Enter full Reason.')
         elif self._return_value == 'cantdo' and not self._reason_is_wrong():
             self._next_enable()
-            self._set_message('green', 'Can\'t Do selected. Check Reason, press Next when ready')
+            self._set_message('green', "Can't Do selected. Check Reason, press Next when ready")
             ok = True
         elif self._return_value == 'done':
             self._next_enable()
             self._set_message('green', 'Done selected. Press Next when ready')
             ok = True
         else:
-            services.logger.err(f'dlg_manual_action._check_next: invalid combination: {self._return_value} '
-                                f'reason_entered:{self._reason_entered} '
-                                f'reason_is_wrong:{self._reason_is_wrong()}')
+            services.logger.err(
+                f'dlg_manual_action._check_next: invalid combination: {self._return_value} '
+                f'reason_entered:{self._reason_entered} '
+                f'reason_is_wrong:{self._reason_is_wrong()}'
+            )
             # TODO abort?
         return ok
 

@@ -1,7 +1,7 @@
 {
-    "MOCK-999": {
-        "tester": "bad_tester",
-        "group": "dummy",
-        "desc": "invalid requirement tester"
-    }
+  "MOCK-999": {
+    "tester": "bad_tester",
+    "group": "dummy",
+    "desc": "invalid requirement tester"
+  }
 }

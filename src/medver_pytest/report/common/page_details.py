@@ -1,6 +1,6 @@
+from ... import services
 from .footer import Footer
 from .header import Header
-from ... import services
 
 
 # -------------------

@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestProtocolStepsWithResults(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -41,8 +40,7 @@ class TestProtocolStepsWithResults(unittest.TestCase):
         pth.iuv.iuv_verify(True, protoid in proto.keys(), 'IUV-013')
         pth.iuv.iuv_verify(protoid, proto[protoid]['proto_id'], 'IUV-013')
         pth.iuv.iuv_verify('iuv: test steps with results', proto[protoid]['desc'], 'IUV-013')
-        pth.iuv.iuv_verify(True, proto[protoid]['location'].startswith('test_iuv_protocol_steps_with_results'),
-                           'IUV-013')
+        pth.iuv.iuv_verify(True, proto[protoid]['location'].startswith('test_iuv_protocol_steps_with_results'), 'IUV-013')
         pth.iuv.iuv_verify('automated', proto[protoid]['executed_by'], 'IUV-013')
         pth.iuv.iuv_verify(True, 'start_date' in proto[protoid], 'IUV-013')
         pth.iuv.iuv_verify('N/A', proto[protoid]['dut_version'], 'IUV-013')

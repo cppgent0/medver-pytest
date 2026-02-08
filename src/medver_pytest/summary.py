@@ -83,10 +83,7 @@ class Summary:
     # @param result   the result i.e. PASS/FAIL
     # @return None
     def _reqid_add(self, reqid, result):
-        self._summary['reqids'][reqid] = {
-            'count': 1,
-            'result': result
-        }
+        self._summary['reqids'][reqid] = {'count': 1, 'result': result}
         self._dirty = True
 
     # -------------------
@@ -112,10 +109,7 @@ class Summary:
     # @param result   the result i.e. PASS/FAIL
     # @return None
     def _protoid_add(self, protoid, result):
-        self._summary['protoids'][protoid] = {
-            'count': 1,
-            'result': result
-        }
+        self._summary['protoids'][protoid] = {'count': 1, 'result': result}
         self._dirty = True
 
     # -------------------

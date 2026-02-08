@@ -54,7 +54,7 @@ and comprehensive set of useful functions:
 pip install medver-pytest
 ```
 
-* See the tutorial repo 
+* See the tutorial repo
   [medver-pytest-tutorial source](https://bitbucket.org/arrizza-public/medver-pytest-tutorial/src/master)
   for full instructions on how to use medver-pytest
 

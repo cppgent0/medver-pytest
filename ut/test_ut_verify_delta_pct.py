@@ -8,7 +8,6 @@ from ut.mocks.mock_protocol import MockProtocol
 
 # -------------------
 class TestUtVerifyDeltaPct(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

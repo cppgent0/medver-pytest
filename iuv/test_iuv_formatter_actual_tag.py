@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestFormatterActualTag(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

@@ -1,3 +1,4 @@
+from .. import services
 from .protocol.gen_tp_docx import GenTpDocx
 from .protocol.gen_tp_minhtml import GenTpMinHtml
 from .protocol.gen_tp_pdf import GenTpPdf
@@ -10,7 +11,6 @@ from .trace_matrix.gen_trace_matrix_docx import GenTraceMatrixDocx
 from .trace_matrix.gen_trace_matrix_minhtml import GenTraceMatrixMinHtml
 from .trace_matrix.gen_trace_matrix_pdf import GenTraceMatrixPdf
 from .trace_matrix.gen_trace_matrix_txt import GenTraceMatrixTxt
-from .. import services
 
 
 # -------------------

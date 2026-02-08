@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestVerifyFails(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

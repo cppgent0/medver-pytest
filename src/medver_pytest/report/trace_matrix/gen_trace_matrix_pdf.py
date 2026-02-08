@@ -2,14 +2,12 @@ import os
 
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph
-from reportlab.platypus import Table
-from reportlab.platypus import TableStyle
+from reportlab.platypus import Paragraph, Table, TableStyle
 
-from .gen_trace_matrix_base import GenTraceMatrixBase
-from ..common.gen_base_pdf import GenBasePdf
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_pdf import GenBasePdf
+from .gen_trace_matrix_base import GenTraceMatrixBase
 
 
 # -------------------
@@ -85,8 +83,7 @@ class GenTraceMatrixPdf(GenBasePdf, GenTraceMatrixBase):
     # @param desc     the description to report
     # @return None
     def _report_desc(self, desc):
-        self._row_info.append(Paragraph(f'<i><b>Desc:</b> {desc}</i>',
-                                        self._style_sheet['ExtraSpace']))
+        self._row_info.append(Paragraph(f'<i><b>Desc:</b> {desc}</i>', self._style_sheet['ExtraSpace']))
 
     # -------------------
     ## callback to report protocol id and info for the current requirement
@@ -100,11 +97,9 @@ class GenTraceMatrixPdf(GenBasePdf, GenTraceMatrixBase):
             self._row_id = None
             self._row_info = None
         elif proto_id is None:
-            self._row_info.append(Paragraph(f'{proto_info}',
-                                            self._style_sheet['LeftPara']))
+            self._row_info.append(Paragraph(f'{proto_info}', self._style_sheet['LeftPara']))
         else:
-            self._row_info.append(Paragraph(f'{proto_id} {proto_info}',
-                                            self._style_sheet['LeftPara']))
+            self._row_info.append(Paragraph(f'{proto_id} {proto_info}', self._style_sheet['LeftPara']))
 
     # -------------------
     ## generate the trace matrix table
@@ -116,28 +111,28 @@ class GenTraceMatrixPdf(GenBasePdf, GenTraceMatrixBase):
             6.25 * inch,  # proto_info
         ]
 
-        t = Table(self._tbl,
-                  colWidths=tbl_widths,
-                  spaceBefore=0.25 * inch,
-                  spaceAfter=0.25 * inch,
-                  )
+        t = Table(
+            self._tbl,
+            colWidths=tbl_widths,
+            spaceBefore=0.25 * inch,
+            spaceAfter=0.25 * inch,
+        )
 
-        t.setStyle(TableStyle(
-            [
-                # borders
-                ('BOX', (0, 0), (-1, -1), 0.25, colors.black),
-                ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                # top row is a title row
-                ('BACKGROUND', (0, 0), (1, 0), colors.lightblue),
-
-                # "reqid" column
-                ('VALIGN', (0, 0), (0, -1), 'MIDDLE'),
-                ('ALIGN', (0, 0), (0, -1), 'CENTER'),
-
-                # "protocol" column
-                ('VALIGN', (1, 0), (1, -1), 'MIDDLE'),
-                ('ALIGN', (1, 0), (1, -1), 'LEFT'),
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # borders
+                    ('BOX', (0, 0), (-1, -1), 0.25, colors.black),
+                    ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    # top row is a title row
+                    ('BACKGROUND', (0, 0), (1, 0), colors.lightblue),
+                    # "reqid" column
+                    ('VALIGN', (0, 0), (0, -1), 'MIDDLE'),
+                    ('ALIGN', (0, 0), (0, -1), 'CENTER'),
+                    # "protocol" column
+                    ('VALIGN', (1, 0), (1, -1), 'MIDDLE'),
+                    ('ALIGN', (1, 0), (1, -1), 'LEFT'),
+                ]
+            )
+        )
         self._elements.append(t)

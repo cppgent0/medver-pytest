@@ -4,10 +4,10 @@ import docx.enum.text
 import docx.shared
 from docx import Document
 
-from .gen_tp_base import GenTpBase
-from ..common.gen_base_docx import GenBaseDocx
 from ... import services
 from ...result_summary import ResultSummary
+from ..common.gen_base_docx import GenBaseDocx
+from .gen_tp_base import GenTpBase
 
 
 # -------------------

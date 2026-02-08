@@ -8,6 +8,7 @@ source tools/xplat_utils/set_common.sh
 
 # --------------------
 # run it
+# shellcheck disable=2329
 function run_it() {
   # repo ok:
   echo "==== running verification tests: ${tag}" | cmn_tee
@@ -46,7 +47,7 @@ function local_run_setup() {
 # run report
 function run_report() {
   # no coverage
-  $pyexe helpers/ver_report.py "$@" | cmn_tee
+  "$pyexe" helpers/ver_report.py "$@" | cmn_tee
   cmn_check_rc 'report'
 }
 
@@ -61,7 +62,7 @@ cmn_clean_out ver
 local_run_setup
 cmn_gen_files 'gen_constants' ''
 
-if [ "$1" = "all" ] ; then
+if [ "$1" = "all" ]; then
   run_it
 else
   # these pass
@@ -72,4 +73,4 @@ run_report "$@"
 cmn_version_info
 
 cmn_log_overall "$tag"
-exit "${OVERALLRC}"
+exit "$OVERALLRC"

@@ -2,8 +2,8 @@ import glob
 import os
 import shutil
 
-from .storage_file_base import StorageFileBase
 from .. import services
+from .storage_file_base import StorageFileBase
 
 
 # -------------------

@@ -2,14 +2,12 @@ import os
 
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-from reportlab.platypus import Paragraph
-from reportlab.platypus import Table
-from reportlab.platypus import TableStyle
+from reportlab.platypus import Paragraph, Table, TableStyle
 
-from .gen_summary_base import GenSummaryBase
-from ..common.gen_base_pdf import GenBasePdf
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_pdf import GenBasePdf
+from .gen_summary_base import GenSummaryBase
 
 
 # -------------------
@@ -50,9 +48,7 @@ class GenSummaryPdf(GenBasePdf, GenSummaryBase):
     # @return None
     def _gen_req_summary(self):
         self._tbl = []
-        self._tbl.append([
-            Paragraph('<b>Requirements Summary</b>', self._style_sheet['BodyText'])
-        ])
+        self._tbl.append([Paragraph('<b>Requirements Summary</b>', self._style_sheet['BodyText'])])
 
         # total requirements
         self._tbl.append(['', 'Count', 'Percentage'])
@@ -85,9 +81,7 @@ class GenSummaryPdf(GenBasePdf, GenSummaryBase):
     # @return None
     def _gen_proto_summary(self):
         self._tbl = []
-        self._tbl.append([
-            Paragraph('<b>Protocol Summary</b>', self._style_sheet['BodyText'])
-        ])
+        self._tbl.append([Paragraph('<b>Protocol Summary</b>', self._style_sheet['BodyText'])])
 
         # total requirements
         self._tbl.append(['', 'Count', 'Percentage'])
@@ -125,36 +119,34 @@ class GenSummaryPdf(GenBasePdf, GenSummaryBase):
             0.85 * inch,  # pct
         ]
 
-        t = Table(tbl,
-                  colWidths=tbl_widths,
-                  spaceBefore=0.25 * inch,
-                  spaceAfter=0.25 * inch,
-                  )
+        t = Table(
+            tbl,
+            colWidths=tbl_widths,
+            spaceBefore=0.25 * inch,
+            spaceAfter=0.25 * inch,
+        )
 
-        t.setStyle(TableStyle(
-            [
-                # borders
-                ('BOX', (0, 0), (-1, -1), 0.25, colors.black),
-                ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                # top row spans all columns
-                ('BACKGROUND', (0, 0), (2, 0), colors.lightblue),
-                ('SPAN', (0, 0), (2, 0)),
-
-                # 2nd row is a title row
-                ('BACKGROUND', (0, 1), (2, 1), colors.lightgrey),
-
-                # "description" column is middle/center
-                ('VALIGN', (0, 0), (0, -1), 'MIDDLE'),
-                ('ALIGN', (0, 0), (0, -1), 'LEFT'),
-
-                # "value" column is middle/right
-                ('VALIGN', (1, 0), (1, -1), 'MIDDLE'),
-                ('ALIGN', (1, 0), (1, -1), 'RIGHT'),
-
-                # "%" column is middle/right
-                ('VALIGN', (2, 0), (2, -1), 'MIDDLE'),
-                ('ALIGN', (2, 0), (2, -1), 'RIGHT'),
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # borders
+                    ('BOX', (0, 0), (-1, -1), 0.25, colors.black),
+                    ('INNERGRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    # top row spans all columns
+                    ('BACKGROUND', (0, 0), (2, 0), colors.lightblue),
+                    ('SPAN', (0, 0), (2, 0)),
+                    # 2nd row is a title row
+                    ('BACKGROUND', (0, 1), (2, 1), colors.lightgrey),
+                    # "description" column is middle/center
+                    ('VALIGN', (0, 0), (0, -1), 'MIDDLE'),
+                    ('ALIGN', (0, 0), (0, -1), 'LEFT'),
+                    # "value" column is middle/right
+                    ('VALIGN', (1, 0), (1, -1), 'MIDDLE'),
+                    ('ALIGN', (1, 0), (1, -1), 'RIGHT'),
+                    # "%" column is middle/right
+                    ('VALIGN', (2, 0), (2, -1), 'MIDDLE'),
+                    ('ALIGN', (2, 0), (2, -1), 'RIGHT'),
+                ]
+            )
+        )
         self._elements.append(t)

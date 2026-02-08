@@ -16,7 +16,6 @@ from ...utils import Utils
 # -------------------
 ## Base class for generating a msword docx
 class GenBaseDocx:  # pylint: disable=too-few-public-methods
-
     # -------------------
     ## constructor
     def __init__(self):
@@ -194,17 +193,17 @@ class GenBaseDocx:  # pylint: disable=too-few-public-methods
     def _gen_test_run_details(self):
         self._doc.add_heading('Test Run Details', level=3)
 
-        line = f"{'Test Run Type'}: {services.cfg.test_run_type}"
+        line = f'{"Test Run Type"}: {services.cfg.test_run_type}'
         self._doc.add_paragraph(line, style='List Bullet')
 
-        line = f"{'Test Run ID'}: {services.cfg.test_run_id}"
+        line = f'{"Test Run ID"}: {services.cfg.test_run_id}'
         self._doc.add_paragraph(line, style='List Bullet')
 
         dts = Utils.get_dts(use_cfg_fmt=True)
-        line = f"{'Document Generated'}: {dts}"
+        line = f'{"Document Generated"}: {dts}'
         self._doc.add_paragraph(line, style='List Bullet')
 
-        line = f"{'medver-pytest version'}: v{Constants.version}"
+        line = f'{"medver-pytest version"}: v{Constants.version}'
         self._doc.add_paragraph(line, style='List Bullet')
 
     # -------------------
@@ -352,7 +351,7 @@ class GenBaseDocx:  # pylint: disable=too-few-public-methods
 
         elem = OxmlElement('w:instrText')
         elem.set(qn('xml:space'), 'preserve')
-        elem.text = "PAGE"
+        elem.text = 'PAGE'
         run._r.append(elem)  # pylint: disable=protected-access
 
         elem = OxmlElement('w:fldChar')
@@ -370,15 +369,36 @@ class GenBaseDocx:  # pylint: disable=too-few-public-methods
         para = paragraph._p  # pylint: disable=protected-access
         ppr = para.get_or_add_pPr()
         pbdr = OxmlElement('w:pBdr')
-        ppr.insert_element_before(pbdr,
-                                  'w:shd', 'w:tabs', 'w:suppressAutoHyphens', 'w:kinsoku', 'w:wordWrap',
-                                  'w:overflowPunct', 'w:topLinePunct', 'w:autoSpaceDE', 'w:autoSpaceDN',
-                                  'w:bidi', 'w:adjustRightInd', 'w:snapToGrid', 'w:spacing', 'w:ind',
-                                  'w:contextualSpacing', 'w:mirrorIndents', 'w:suppressOverlap', 'w:jc',
-                                  'w:textDirection', 'w:textAlignment', 'w:textboxTightWrap',
-                                  'w:outlineLvl', 'w:divId', 'w:cnfStyle', 'w:rPr', 'w:sectPr',
-                                  'w:pPrChange'
-                                  )
+        ppr.insert_element_before(
+            pbdr,
+            'w:shd',
+            'w:tabs',
+            'w:suppressAutoHyphens',
+            'w:kinsoku',
+            'w:wordWrap',
+            'w:overflowPunct',
+            'w:topLinePunct',
+            'w:autoSpaceDE',
+            'w:autoSpaceDN',
+            'w:bidi',
+            'w:adjustRightInd',
+            'w:snapToGrid',
+            'w:spacing',
+            'w:ind',
+            'w:contextualSpacing',
+            'w:mirrorIndents',
+            'w:suppressOverlap',
+            'w:jc',
+            'w:textDirection',
+            'w:textAlignment',
+            'w:textboxTightWrap',
+            'w:outlineLvl',
+            'w:divId',
+            'w:cnfStyle',
+            'w:rPr',
+            'w:sectPr',
+            'w:pPrChange',
+        )
         bottom = OxmlElement('w:bottom')
         bottom.set(qn('w:val'), 'single')
         bottom.set(qn('w:sz'), '0')

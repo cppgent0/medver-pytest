@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestProtocolDuplicateId(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -31,17 +30,11 @@ class TestProtocolDuplicateId(unittest.TestCase):
 
         pth.iuv.iuv_verify(4, len(pth.iuv.logger_lines), reqids='IUV-014')
         i = 0
-        pth.iuv.iuv_verify('ERR  TP-0008 protocol id is already in use:',
-                           pth.iuv.logger_lines[i],
-                           reqids='IUV-014')
+        pth.iuv.iuv_verify('ERR  TP-0008 protocol id is already in use:', pth.iuv.logger_lines[i], reqids='IUV-014')
         i += 1
-        pth.iuv.iuv_verify('ERR     location: test_iuv_protocol_duplicateid.py',
-                           pth.iuv.logger_lines[i][:50],
-                           reqids='IUV-014')
+        pth.iuv.iuv_verify('ERR     location: test_iuv_protocol_duplicateid.py', pth.iuv.logger_lines[i][:50], reqids='IUV-014')
         i += 1
-        pth.iuv.iuv_verify('ERR     previous: test_iuv_protocol_duplicateid.py',
-                           pth.iuv.logger_lines[i][:50],
-                           reqids='IUV-014')
+        pth.iuv.iuv_verify('ERR     previous: test_iuv_protocol_duplicateid.py', pth.iuv.logger_lines[i][:50], reqids='IUV-014')
         i += 1
         pth.iuv.iuv_verify('ERR  abort called', pth.iuv.logger_lines[i], reqids='IUV-014')
 

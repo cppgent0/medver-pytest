@@ -8,7 +8,6 @@ from ut.mocks.mock_logger import MockLogger
 
 # -------------------
 class TestUtResultSummary(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

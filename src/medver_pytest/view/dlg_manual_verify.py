@@ -1,8 +1,8 @@
 import tkinter as tk
 import tkinter.scrolledtext as tkst
 
-from .dlg_base import DlgBase
 from .. import services
+from .dlg_base import DlgBase
 
 
 # -------------------
@@ -81,9 +81,7 @@ class DlgManualVerify(DlgBase):
         self._create_fail_btn(row, 1)
 
         ## set callback for handling a click and to ensure intials are set
-        self._dlg_common_last(row,
-                              self._handle_click,
-                              self._ensure_initials)
+        self._dlg_common_last(row, self._handle_click, self._ensure_initials)
 
     # -------------------
     ## the verification action for the tester to perform
@@ -92,14 +90,17 @@ class DlgManualVerify(DlgBase):
     # @param verify_desc  the verification the tester needs to perform
     # @return None
     def _create_verify_desc(self, row, verify_desc):
-        lbl = tkst.ScrolledText(self._frame,
-                                wrap=tk.WORD,  # wrap text on a word boundary
-                                height=5,  # lines
-                                width=self.col0_txt_width,
-                                font=self.common_font,
-                                fg='black',
-                                bg='lightgrey',
-                                highlightbackground='black', highlightthickness=2)
+        lbl = tkst.ScrolledText(
+            self._frame,
+            wrap=tk.WORD,  # wrap text on a word boundary
+            height=5,  # lines
+            width=self.col0_txt_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         lbl.insert(1.0, verify_desc)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='NSWE', columnspan=3)
@@ -111,14 +112,17 @@ class DlgManualVerify(DlgBase):
     # @param expected  the expected value of the verification
     # @return None
     def _create_expected(self, row, expected):
-        lbl = tkst.ScrolledText(self._frame,
-                                wrap=tk.WORD,  # wrap text on a word boundary
-                                height=5,  # lines
-                                width=self.col0_txt_width,
-                                font=self.common_font,
-                                fg='black',
-                                bg='lightgrey',
-                                highlightbackground='black', highlightthickness=2)
+        lbl = tkst.ScrolledText(
+            self._frame,
+            wrap=tk.WORD,  # wrap text on a word boundary
+            height=5,  # lines
+            width=self.col0_txt_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgrey',
+            highlightbackground='black',
+            highlightthickness=2,
+        )
         lbl.insert(1.0, expected)
         lbl.configure(state='disabled')  # make it readonly
         lbl.grid(row=row, column=0, sticky='NSWE', columnspan=3)
@@ -130,14 +134,18 @@ class DlgManualVerify(DlgBase):
     # @param col     the column to place it in
     # @return None
     def _create_pass_btn(self, row, col):
-        self._btn_pass = tk.Button(self._frame, text='Pass',
-                                   command=lambda: self._handle_click('pass'),
-                                   width=self.col0_btn_width,
-                                   font=self.common_font,
-                                   fg='black',
-                                   bg='lightgreen',
-                                   disabledforeground='lightgrey',
-                                   highlightbackground='lightgrey', highlightthickness=2)
+        self._btn_pass = tk.Button(
+            self._frame,
+            text='Pass',
+            command=lambda: self._handle_click('pass'),
+            width=self.col0_btn_width,
+            font=self.common_font,
+            fg='black',
+            bg='lightgreen',
+            disabledforeground='lightgrey',
+            highlightbackground='lightgrey',
+            highlightthickness=2,
+        )
         self._btn_pass.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -179,14 +187,18 @@ class DlgManualVerify(DlgBase):
     # @param col     the column to place it in
     # @return None
     def _create_fail_btn(self, row, col):
-        self._btn_fail = tk.Button(self._frame, text='Fail',
-                                   command=lambda: self._handle_click('fail'),
-                                   width=self.col0_btn_width,
-                                   font=self.common_font,
-                                   fg='black',
-                                   bg='gold',
-                                   disabledforeground='lightgrey',
-                                   highlightbackground='lightgrey', highlightthickness=2)
+        self._btn_fail = tk.Button(
+            self._frame,
+            text='Fail',
+            command=lambda: self._handle_click('fail'),
+            width=self.col0_btn_width,
+            font=self.common_font,
+            fg='black',
+            bg='gold',
+            disabledforeground='lightgrey',
+            highlightbackground='lightgrey',
+            highlightthickness=2,
+        )
         self._btn_fail.grid(row=row, column=col, sticky='W')
 
     # -------------------
@@ -229,14 +241,17 @@ class DlgManualVerify(DlgBase):
     # @return None
     def _create_actual(self, row):
         height = 5
-        self._txt_actual = tkst.ScrolledText(self._frame,
-                                             wrap=tk.WORD,  # wrap text on a word boundary
-                                             height=height,  # lines
-                                             width=self.col0_txt_width,
-                                             font=self.common_font,
-                                             fg='black',
-                                             bg='white',
-                                             highlightbackground='lightgrey', highlightthickness=2)
+        self._txt_actual = tkst.ScrolledText(
+            self._frame,
+            wrap=tk.WORD,  # wrap text on a word boundary
+            height=height,  # lines
+            width=self.col0_txt_width,
+            font=self.common_font,
+            fg='black',
+            bg='white',
+            highlightbackground='lightgrey',
+            highlightthickness=2,
+        )
         self._txt_actual.configure(state='disabled')  # initially, make it readonly
         self._txt_actual.focus()
         ## set callback for key release
@@ -349,8 +364,7 @@ class DlgManualVerify(DlgBase):
         else:
             # actual is filled in and pass/fail was clicked
             self._next_enable()
-            self._set_message('green', f'{self._return_value.capitalize()} selected. '
-                                       'Check Actual, press Next when ready')
+            self._set_message('green', f'{self._return_value.capitalize()} selected. Check Actual, press Next when ready')
             ok = True
         return ok
 

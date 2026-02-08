@@ -6,7 +6,7 @@ from .storage_file_base import StorageFileBase
 class StorageDev(StorageFileBase):
     # -------------------
     ## constructor
-    def __init__(self):   # pylint: disable=useless-parent-delegation
+    def __init__(self):  # pylint: disable=useless-parent-delegation
         super().__init__()
 
     # -------------------

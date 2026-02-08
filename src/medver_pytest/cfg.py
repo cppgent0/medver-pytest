@@ -46,7 +46,7 @@ class Cfg:
         self.storage_shared_dir = None
 
         ## holds format to use for DTS
-        self.dts_format = "%Y-%m-%d %H:%M:%S %Z"
+        self.dts_format = '%Y-%m-%d %H:%M:%S %Z'
         ## flag indicates to use UTC or local time
         self.use_utc = False
 
@@ -152,7 +152,7 @@ class Cfg:
         for name, val in vars(self).items():
             self._log_attr(name, val)
 
-        services.logger.line(f"  {'medver-pytest Version': <20}: {Constants.version}")
+        services.logger.line(f'  {"medver-pytest Version": <20}: {Constants.version}')
         services.logger.line('')
 
     # -------------------

@@ -1,82 +1,78 @@
 {
-    // location of output and report files
-    "outdir": "out/iuv2",
-    // one of: local, shared
-    "storage_type": "local",
-    // one of: formal, dryrun, dev
-    "test_run_type": "dev",
-    // the id that identifies this test run
-    "test_run_id": "dev-001",
-    // format of the date time stamp on the reports
-    "dts_format": "%Y-%m-%d %H:%M:%S %Z",
-    // flag indicates to use UTC or local time
-    "use_utc": false,
-    // path to json file containing requirement ids and descriptions
-    "reqmt_json_path": "srs_sample.json",
-    // which report types to generate
-    "report_types": [
-        "txt",
-        "pdf",
-        "docx"
-    ],
-    // tp_protocol report: header/footer
-    "tp_protocol": {
-        "orientation": "landscape",
-        "page_size": "letter",
-        "header": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        },
-        "footer": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        }
+  // location of output and report files
+  "outdir": "out/iuv2",
+  // one of: local, shared
+  "storage_type": "local",
+  // one of: formal, dryrun, dev
+  "test_run_type": "dev",
+  // the id that identifies this test run
+  "test_run_id": "dev-001",
+  // format of the date time stamp on the reports
+  "dts_format": "%Y-%m-%d %H:%M:%S %Z",
+  // flag indicates to use UTC or local time
+  "use_utc": false,
+  // path to json file containing requirement ids and descriptions
+  "reqmt_json_path": "srs_sample.json",
+  // which report types to generate
+  "report_types": ["txt", "pdf", "docx"],
+  // tp_protocol report: header/footer
+  "tp_protocol": {
+    "orientation": "landscape",
+    "page_size": "letter",
+    "header": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
     },
-    // tp_report report: header/footer
-    "tp_report": {
-        "orientation": "landscape",
-        "page_size": "letter",
-        "header": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        },
-        "footer": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        }
-    },
-    // trace report: header/footer
-    "trace": {
-        "orientation": "landscape",
-        "page_size": "letter",
-        "header": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        },
-        "footer": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        }
-    },
-    // trace report: header/footer
-    "summary": {
-        "orientation": "landscape",
-        "page_size": "letter",
-        "header": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        },
-        "footer": {
-            "left": "<pageno>",
-            "middle": "<pageno>",
-            "right": "<pageno>"
-        }
+    "footer": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
     }
+  },
+  // tp_report report: header/footer
+  "tp_report": {
+    "orientation": "landscape",
+    "page_size": "letter",
+    "header": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    },
+    "footer": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    }
+  },
+  // trace report: header/footer
+  "trace": {
+    "orientation": "landscape",
+    "page_size": "letter",
+    "header": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    },
+    "footer": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    }
+  },
+  // trace report: header/footer
+  "summary": {
+    "orientation": "landscape",
+    "page_size": "letter",
+    "header": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    },
+    "footer": {
+      "left": "<pageno>",
+      "middle": "<pageno>",
+      "right": "<pageno>"
+    }
+  }
 }

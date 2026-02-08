@@ -1,6 +1,6 @@
 # TODO
 
-#### hi:
+#### hi
 
 * bug: if git cherry -v fails, no warnings. Abort instead sys.exit(1)
     * check and fail other git commands.
@@ -25,7 +25,7 @@
   run but was neither a pass/fail.
 
 * feature: add more manual test:
-    * add manual_verify_numeric_eq(), _lt() etc
+    * add manual_verify_numeric_eq(),_lt() etc
         * Has expected value as a parameter.
 
     ```text
@@ -64,7 +64,7 @@
 * feature: possible to put reqmt desc in each step? i.e. not just at the end of the table
 * feature: add sub-steps
 
-#### lo:
+#### lo
 
 * dev: add type checks everywhere
 * feature: add dir roll class

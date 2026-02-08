@@ -1,15 +1,11 @@
 from reportlab.lib import colors
 from reportlab.lib.units import inch
-from reportlab.platypus import ListFlowable
-from reportlab.platypus import ListItem
-from reportlab.platypus import Paragraph
-from reportlab.platypus import Table
-from reportlab.platypus import TableStyle
+from reportlab.platypus import ListFlowable, ListItem, Paragraph, Table, TableStyle
 
-from .gen_tp_base import GenTpBase
-from ..common.gen_base_pdf import GenBasePdf
 from ... import services
 from ...result_summary import ResultSummary
+from ..common.gen_base_pdf import GenBasePdf
+from .gen_tp_base import GenTpBase
 
 
 # -------------------
@@ -91,42 +87,68 @@ class GenTpPdf(GenBasePdf, GenTpBase):
             start_date = '<b>Start date:</b>: '
 
         # row 0
-        tbl.append([
-            Paragraph(f'<b>{protocol["proto_id"]}</b>: {protocol["desc"]}', self._stbody),
-            '', '', '',
-            Paragraph(start_date, self._stbody),
-            '', '',
-        ])
+        tbl.append(
+            [
+                Paragraph(f'<b>{protocol["proto_id"]}</b>: {protocol["desc"]}', self._stbody),
+                '',
+                '',
+                '',
+                Paragraph(start_date, self._stbody),
+                '',
+                '',
+            ]
+        )
 
         # row 1
-        tbl.append([
-            Paragraph(f'<b>At</b>: {protocol["location"]}', self._stbody),
-            '', '', '',
-            Paragraph('<b>Requirements:</b>: see below', self._stbody),
-            '', '',
-        ])
+        tbl.append(
+            [
+                Paragraph(f'<b>At</b>: {protocol["location"]}', self._stbody),
+                '',
+                '',
+                '',
+                Paragraph('<b>Requirements:</b>: see below', self._stbody),
+                '',
+                '',
+            ]
+        )
 
         # row 2
-        tbl.append([
-            Paragraph(f'<b>Software Version</b>: {protocol["dut_version"]}', self._stbody),
-            '', '', '',
-            Paragraph(f'<b>Serial number:</b> {protocol["dut_serialno"]}', self._stbody),
-            '', '',
-        ])
+        tbl.append(
+            [
+                Paragraph(f'<b>Software Version</b>: {protocol["dut_version"]}', self._stbody),
+                '',
+                '',
+                '',
+                Paragraph(f'<b>Serial number:</b> {protocol["dut_serialno"]}', self._stbody),
+                '',
+                '',
+            ]
+        )
 
         # row 3
-        tbl.append([
-            self._gen_list('Objectives', protocol['objectives']),
-            '', '', '', '', '',
-        ])
+        tbl.append(
+            [
+                self._gen_list('Objectives', protocol['objectives']),
+                '',
+                '',
+                '',
+                '',
+                '',
+            ]
+        )
 
         # row 4
-        tbl.append([
-            self._gen_list('Preconditions', protocol['preconditions']),
-            '', '', '',
-            self._gen_list('Deviations', protocol['deviations']),
-            '', '',
-        ])
+        tbl.append(
+            [
+                self._gen_list('Preconditions', protocol['preconditions']),
+                '',
+                '',
+                '',
+                self._gen_list('Deviations', protocol['deviations']),
+                '',
+                '',
+            ]
+        )
 
     # -------------------
     ## generate a list using the given items
@@ -171,7 +193,7 @@ class GenTpPdf(GenBasePdf, GenTpBase):
                 Paragraph('<b>Expected</b>', self._stbody),
                 Paragraph('<b>Actual</b>', self._stbody),
                 Paragraph('<b>Pass /\nFail</b>', self._stbody),
-                Paragraph('<b>Date</b>', self._stbody)
+                Paragraph('<b>Date</b>', self._stbody),
             ]
         )
 
@@ -304,58 +326,54 @@ class GenTpPdf(GenBasePdf, GenTpBase):
         # # there are 72 per inch
         # logger.dbg(f"{total / 72: >8.2f} need_space:{need_space}")
 
-        t = Table(tbl,
-                  colWidths=tbl_widths,
-                  spaceBefore=0.25 * inch,
-                  spaceAfter=0.0 * inch,
-                  )
+        t = Table(
+            tbl,
+            colWidths=tbl_widths,
+            spaceBefore=0.25 * inch,
+            spaceAfter=0.0 * inch,
+        )
 
-        t.setStyle(TableStyle(
-            [
-                # borders
-                ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                # row 0: spans 2 cols, tp info and desc
-                ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
-                ('SPAN', (0, 0), (4, 0)),
-                ('SPAN', (4, 0), (-1, 0)),
-                ('INNERGRID', (0, 0), (3, 0), 0.25, colors.black),
-
-                # row 1: spans 2 cols, executed_by and requirements
-                ('BACKGROUND', (0, 1), (-1, 1), colors.lightblue),
-                ('SPAN', (0, 1), (4, 1)),
-                ('SPAN', (4, 1), (-1, 1)),
-
-                # row 2: spans 2 cols, version and serialno
-                ('BACKGROUND', (0, 2), (-1, 2), colors.lightblue),
-                ('SPAN', (0, 2), (4, 2)),
-                ('SPAN', (4, 2), (-1, 2)),
-
-                # row 3: spans all cols, objectives
-                ('BACKGROUND', (0, 3), (-1, 3), colors.lightblue),
-                ('SPAN', (0, 3), (-1, 3)),
-
-                # row 4: spans 2 cols, preconditions and deviations
-                ('BACKGROUND', (0, 4), (-1, 4), colors.lightblue),
-                ('SPAN', (0, 4), (4, 4)),
-                ('SPAN', (4, 4), (-1, 4)),
-
-                # use borders from now on
-                # row 5: title row with all columns
-                ('BACKGROUND', (0, 5), (-1, 5), colors.lightgrey),
-
-                # row 6 and on
-                ('VALIGN', (0, 6), (0, -1), 'MIDDLE'),  # 0: stepno ; middle/center
-                ('ALIGN', (0, 6), (0, -1), 'CENTER'),
-                ('VALIGN', (1, 6), (1, -1), 'MIDDLE'),  # 1: reqmt
-                ('VALIGN', (2, 6), (2, -1), 'MIDDLE'),  # 2: desc
-                ('VALIGN', (3, 6), (3, -1), 'MIDDLE'),  # 3: expected
-                ('VALIGN', (4, 6), (4, -1), 'MIDDLE'),  # 4: actual
-                ('VALIGN', (5, 6), (5, -1), 'MIDDLE'),  # 5: result ; middle/center
-                ('ALIGN', (5, 6), (5, -1), 'CENTER'),
-                ('VALIGN', (6, 6), (6, -1), 'MIDDLE'),  # details
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # borders
+                    ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    # row 0: spans 2 cols, tp info and desc
+                    ('BACKGROUND', (0, 0), (-1, 0), colors.lightblue),
+                    ('SPAN', (0, 0), (4, 0)),
+                    ('SPAN', (4, 0), (-1, 0)),
+                    ('INNERGRID', (0, 0), (3, 0), 0.25, colors.black),
+                    # row 1: spans 2 cols, executed_by and requirements
+                    ('BACKGROUND', (0, 1), (-1, 1), colors.lightblue),
+                    ('SPAN', (0, 1), (4, 1)),
+                    ('SPAN', (4, 1), (-1, 1)),
+                    # row 2: spans 2 cols, version and serialno
+                    ('BACKGROUND', (0, 2), (-1, 2), colors.lightblue),
+                    ('SPAN', (0, 2), (4, 2)),
+                    ('SPAN', (4, 2), (-1, 2)),
+                    # row 3: spans all cols, objectives
+                    ('BACKGROUND', (0, 3), (-1, 3), colors.lightblue),
+                    ('SPAN', (0, 3), (-1, 3)),
+                    # row 4: spans 2 cols, preconditions and deviations
+                    ('BACKGROUND', (0, 4), (-1, 4), colors.lightblue),
+                    ('SPAN', (0, 4), (4, 4)),
+                    ('SPAN', (4, 4), (-1, 4)),
+                    # use borders from now on
+                    # row 5: title row with all columns
+                    ('BACKGROUND', (0, 5), (-1, 5), colors.lightgrey),
+                    # row 6 and on
+                    ('VALIGN', (0, 6), (0, -1), 'MIDDLE'),  # 0: stepno ; middle/center
+                    ('ALIGN', (0, 6), (0, -1), 'CENTER'),
+                    ('VALIGN', (1, 6), (1, -1), 'MIDDLE'),  # 1: reqmt
+                    ('VALIGN', (2, 6), (2, -1), 'MIDDLE'),  # 2: desc
+                    ('VALIGN', (3, 6), (3, -1), 'MIDDLE'),  # 3: expected
+                    ('VALIGN', (4, 6), (4, -1), 'MIDDLE'),  # 4: actual
+                    ('VALIGN', (5, 6), (5, -1), 'MIDDLE'),  # 5: result ; middle/center
+                    ('ALIGN', (5, 6), (5, -1), 'CENTER'),
+                    ('VALIGN', (6, 6), (6, -1), 'MIDDLE'),  # details
+                ]
+            )
+        )
         self._elements.append(t)
 
     # -------------------
@@ -396,26 +414,27 @@ class GenTpPdf(GenBasePdf, GenTpBase):
                     desc = f'Could not find {reqmt} in file: {services.cfg.reqmt_json_path}'
                 tbl.append([reqmt_str, Paragraph(desc, self._strow)])
 
-        t = Table(tbl,
-                  colWidths=tbl_widths,
-                  spaceBefore=0.1 * inch,
-                  spaceAfter=0.50 * inch,
-                  )
+        t = Table(
+            tbl,
+            colWidths=tbl_widths,
+            spaceBefore=0.1 * inch,
+            spaceAfter=0.50 * inch,
+        )
 
-        t.setStyle(TableStyle(
-            [
-                # borders
-                ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                # use borders from now on
-                # row 0: title row with all columns
-                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-
-                # row 1 and on
-                ('VALIGN', (0, 1), (0, -1), 'MIDDLE'),  # col 0: reqmt
-                ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: desc
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # borders
+                    ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    # use borders from now on
+                    # row 0: title row with all columns
+                    ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+                    # row 1 and on
+                    ('VALIGN', (0, 1), (0, -1), 'MIDDLE'),  # col 0: reqmt
+                    ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: desc
+                ]
+            )
+        )
 
         self._elements.append(t)
 
@@ -459,31 +478,29 @@ class GenTpPdf(GenBasePdf, GenTpBase):
                 name = services.cfg.testers[initials]
             else:
                 name = ''
-            tbl.append([Paragraph(initials, self._strow),
-                        Paragraph(name, self._strow),
-                        Paragraph('\n\n', self._strow)
-                        ])
+            tbl.append([Paragraph(initials, self._strow), Paragraph(name, self._strow), Paragraph('\n\n', self._strow)])
 
-        t = Table(tbl,
-                  colWidths=tbl_widths,
-                  spaceBefore=0.1 * inch,
-                  spaceAfter=0.50 * inch,
-                  )
+        t = Table(
+            tbl,
+            colWidths=tbl_widths,
+            spaceBefore=0.1 * inch,
+            spaceAfter=0.50 * inch,
+        )
 
-        t.setStyle(TableStyle(
-            [
-                # borders
-                ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
-
-                # use borders from now on
-                # row 0: title row with all columns
-                ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
-
-                # row 1 and on
-                ('VALIGN', (0, 1), (0, -1), 'MIDDLE'),  # col 0: initials
-                ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: name
-                ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: signature
-            ]
-        ))
+        t.setStyle(
+            TableStyle(
+                [
+                    # borders
+                    ('GRID', (0, 0), (-1, -1), 0.25, colors.black),
+                    # use borders from now on
+                    # row 0: title row with all columns
+                    ('BACKGROUND', (0, 0), (-1, 0), colors.lightgrey),
+                    # row 1 and on
+                    ('VALIGN', (0, 1), (0, -1), 'MIDDLE'),  # col 0: initials
+                    ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: name
+                    ('VALIGN', (1, 1), (1, -1), 'MIDDLE'),  # col 1: signature
+                ]
+            )
+        )
 
         self._elements.append(t)

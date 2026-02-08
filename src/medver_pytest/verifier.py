@@ -593,7 +593,7 @@ class Verifier:
             filename = os.path.relpath(filename)
         except ValueError:
             filename = os.path.abspath(filename)
-        context = contextlist[0].strip() if contextlist else ""
+        context = contextlist[0].strip() if contextlist else ''
         return filename, line, funcname, context
 
     # -------------------

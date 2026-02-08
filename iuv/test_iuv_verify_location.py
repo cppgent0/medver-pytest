@@ -7,7 +7,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestVerifyLocation(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):

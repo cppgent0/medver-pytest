@@ -1,7 +1,7 @@
-from .gen_tp_base import GenTpBase
-from ..common.gen_base_txt import GenBaseTxt
 from ... import services
 from ...result_summary import ResultSummary
+from ..common.gen_base_txt import GenBaseTxt
+from .gen_tp_base import GenTpBase
 
 
 # -------------------

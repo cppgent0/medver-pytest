@@ -56,11 +56,11 @@ class GenTraceMatrixBase:  # pylint: disable=too-few-public-methods
                         report_details(None, None)
 
                         # start a new one
-                        report_header(req_id, f'({reqmt["tester"]})\n(cont\'d)')
+                        report_header(req_id, f"({reqmt['tester']})\n(cont'd)")
                         report_desc(reqmt['desc'])
 
             if count == 0:
-                if reqmt["tester"] == 'manual':
+                if reqmt['tester'] == 'manual':
                     report_details(None, 'N/A')
                 else:
                     report_details(None, '<b>ERR missing test case for this requirement</b>')

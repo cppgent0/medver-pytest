@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestFormatterBytes(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -52,8 +51,8 @@ class TestFormatterBytes(unittest.TestCase):
         pth.iuv.iuv_verify(None, formatter, 'IUV-022')
 
         pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
-        pth.iuv.iuv_verify('Expected (bytes)   : b\'\\x01\\x02\'', pth.iuv.stdout_lines[0], 'IUV-061')
-        pth.iuv.iuv_verify('Actual   (bytes)   : b\'\\x01\\x03\'', pth.iuv.stdout_lines[1], 'IUV-061')
+        pth.iuv.iuv_verify("Expected (bytes)   : b'\\x01\\x02'", pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify("Actual   (bytes)   : b'\\x01\\x03'", pth.iuv.stdout_lines[1], 'IUV-061')
 
     # --------------------
     def test_1_no_formatting_bytes_pass(self):
@@ -87,8 +86,8 @@ class TestFormatterBytes(unittest.TestCase):
         fmt = pth.ver.get_formatter()
         fmt.as_hex = True  # uses 08X format
 
-        bstr1 = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B'
-        bstr2 = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0C'
+        bstr1 = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b'
+        bstr2 = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0c'
         pth.ver.verify_equal(bstr1, bstr2, reqids='MOCK-001', formatter=fmt)
 
         act_proto = pth.proto.iuv_get_protocol()
@@ -120,7 +119,7 @@ class TestFormatterBytes(unittest.TestCase):
         fmt = pth.ver.get_formatter()
         fmt.as_hex = True  # uses 08X format
 
-        bstr = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B'
+        bstr = b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b'
         pth.ver.verify_equal(bstr, bstr, reqids='MOCK-001', formatter=fmt)
 
         act_proto = pth.proto.iuv_get_protocol()

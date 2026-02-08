@@ -1,80 +1,76 @@
 {
-    // location of output and report files
-    "outdir": "out/ver0",
-    // one of: local, shared
-    "storage_type": "local",
-    // one of: formal, dryrun, dev
-    "test_run_type": "dev",
-    // the id that identifies this test run
-    "test_run_id": "dev-001",
-    // format of the date time stamp on the reports
-    "dts_format": "%Y-%m-%d %H:%M:%S %Z",
-    // path to json file containing requirement ids and descriptions
-    "reqmt_json_path": "srs_sample.json",
-    // which report types to generate
-    "report_types": [
-        "txt",
-        "pdf",
-        "docx"
-    ],
-    // tp_protocol report: header/footer
-    "tp_protocol": {
-        "orientation": "portrait",
-        "page_size": "a4",
-        "header": {
-            "left": "cfg1_hdr_left_val",
-            "middle": "cfg1_hdr_middle_val",
-            "right": "cfg1_hdr_right_val"
-        },
-        "footer": {
-            "left": "cfg1_ftr_left_val",
-            "middle": "cfg1_ftr_middle_val",
-            "right": "cfg1_ftr_right_val"
-        }
+  // location of output and report files
+  "outdir": "out/ver0",
+  // one of: local, shared
+  "storage_type": "local",
+  // one of: formal, dryrun, dev
+  "test_run_type": "dev",
+  // the id that identifies this test run
+  "test_run_id": "dev-001",
+  // format of the date time stamp on the reports
+  "dts_format": "%Y-%m-%d %H:%M:%S %Z",
+  // path to json file containing requirement ids and descriptions
+  "reqmt_json_path": "srs_sample.json",
+  // which report types to generate
+  "report_types": ["txt", "pdf", "docx"],
+  // tp_protocol report: header/footer
+  "tp_protocol": {
+    "orientation": "portrait",
+    "page_size": "a4",
+    "header": {
+      "left": "cfg1_hdr_left_val",
+      "middle": "cfg1_hdr_middle_val",
+      "right": "cfg1_hdr_right_val"
     },
-    // tp_report report: header/footer
-    "tp_report": {
-        "orientation": "portrait",
-        "page_size": "a4",
-        "header": {
-            "left": "cfg1_hdr_left_val",
-            "middle": "cfg1_hdr_middle_val",
-            "right": "cfg1_hdr_right_val"
-        },
-        "footer": {
-            "left": "cfg1_ftr_left_val",
-            "middle": "cfg1_ftr_middle_val",
-            "right": "cfg1_ftr_right_val"
-        }
-    },
-    // trace report: header/footer
-    "trace": {
-        "orientation": "portrait",
-        "page_size": "a4",
-        "header": {
-            "left": "cfg1_hdr_left_val",
-            "middle": "cfg1_hdr_middle_val",
-            "right": "cfg1_hdr_right_val"
-        },
-        "footer": {
-            "left": "cfg1_ftr_left_val",
-            "middle": "cfg1_ftr_middle_val",
-            "right": "cfg1_ftr_right_val"
-        }
-    },
-    // summary report: header/footer
-    "summary": {
-        "orientation": "portrait",
-        "page_size": "a4",
-        "header": {
-            "left": "cfg1_hdr_left_val",
-            "middle": "cfg1_hdr_middle_val",
-            "right": "cfg1_hdr_right_val"
-        },
-        "footer": {
-            "left": "cfg1_ftr_left_val",
-            "middle": "cfg1_ftr_middle_val",
-            "right": "cfg1_ftr_right_val"
-        }
+    "footer": {
+      "left": "cfg1_ftr_left_val",
+      "middle": "cfg1_ftr_middle_val",
+      "right": "cfg1_ftr_right_val"
     }
+  },
+  // tp_report report: header/footer
+  "tp_report": {
+    "orientation": "portrait",
+    "page_size": "a4",
+    "header": {
+      "left": "cfg1_hdr_left_val",
+      "middle": "cfg1_hdr_middle_val",
+      "right": "cfg1_hdr_right_val"
+    },
+    "footer": {
+      "left": "cfg1_ftr_left_val",
+      "middle": "cfg1_ftr_middle_val",
+      "right": "cfg1_ftr_right_val"
+    }
+  },
+  // trace report: header/footer
+  "trace": {
+    "orientation": "portrait",
+    "page_size": "a4",
+    "header": {
+      "left": "cfg1_hdr_left_val",
+      "middle": "cfg1_hdr_middle_val",
+      "right": "cfg1_hdr_right_val"
+    },
+    "footer": {
+      "left": "cfg1_ftr_left_val",
+      "middle": "cfg1_ftr_middle_val",
+      "right": "cfg1_ftr_right_val"
+    }
+  },
+  // summary report: header/footer
+  "summary": {
+    "orientation": "portrait",
+    "page_size": "a4",
+    "header": {
+      "left": "cfg1_hdr_left_val",
+      "middle": "cfg1_hdr_middle_val",
+      "right": "cfg1_hdr_right_val"
+    },
+    "footer": {
+      "left": "cfg1_ftr_left_val",
+      "middle": "cfg1_ftr_middle_val",
+      "right": "cfg1_ftr_right_val"
+    }
+  }
 }

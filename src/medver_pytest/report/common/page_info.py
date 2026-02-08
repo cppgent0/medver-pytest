@@ -1,13 +1,12 @@
+from ... import services
 from .footer import Footer
 from .header import Header
 from .page_details import PageDetails
-from ... import services
 
 
 # -------------------
 ## holds page information for generating documents
 class PageInfo:
-
     # -------------------
     ## constructor
     def __init__(self):
@@ -132,8 +131,9 @@ class PageInfo:
         errs = 0
         if self._tp_protocol.orientation != self._tp_report.orientation:
             errs += 1
-            services.logger.err(f'tp_protocol orientation ({self._tp_protocol.orientation}) '
-                                f'does not match tp_report ({self._tp_report.orientation})')
+            services.logger.err(
+                f'tp_protocol orientation ({self._tp_protocol.orientation}) does not match tp_report ({self._tp_report.orientation})'
+            )
 
         return errs
 
@@ -143,13 +143,13 @@ class PageInfo:
     # @param fp  the file to write to
     # @return None
     def report(self, fp):
-        fp.write(f"{'Header left': <20}: {self.header.left}\n")
-        fp.write(f"{'Header middle': <20}: {self.header.middle}\n")
-        fp.write(f"{'Header right': <20}: {self.header.right}\n")
+        fp.write(f'{"Header left": <20}: {self.header.left}\n')
+        fp.write(f'{"Header middle": <20}: {self.header.middle}\n')
+        fp.write(f'{"Header right": <20}: {self.header.right}\n')
 
-        fp.write(f"{'Footer left': <20}: {self.footer.left}\n")
-        fp.write(f"{'Footer middle': <20}: {self.footer.middle}\n")
-        fp.write(f"{'Footer right': <20}: {self.footer.right}\n")
+        fp.write(f'{"Footer left": <20}: {self.footer.left}\n')
+        fp.write(f'{"Footer middle": <20}: {self.footer.middle}\n')
+        fp.write(f'{"Footer right": <20}: {self.footer.right}\n')
 
     # === Private
 

@@ -43,9 +43,7 @@ class Gui:
     # @return None
     def show_step_action(self, proto_id, action):
         dlg = DlgManualAction()
-        state, reason = dlg.step_manual_action(self._root,
-                                               f'{proto_id}: perform manual action',
-                                               action)
+        state, reason = dlg.step_manual_action(self._root, f'{proto_id}: perform manual action', action)
         return state, reason
 
     # -------------------
@@ -57,8 +55,5 @@ class Gui:
     # @return None
     def show_verify(self, proto_id, verify_desc, expected):
         dlg = DlgManualVerify()
-        state, actual = dlg.manual_verify(self._root,
-                                          f'{proto_id}: perform manual verification',
-                                          verify_desc,
-                                          expected)
+        state, actual = dlg.manual_verify(self._root, f'{proto_id}: perform manual verification', verify_desc, expected)
         return state, actual

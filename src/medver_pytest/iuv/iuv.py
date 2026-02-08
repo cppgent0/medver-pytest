@@ -5,9 +5,9 @@ import types
 import pytest
 
 from .. import services
+from ..stdout_logger import StdoutLogger as logger
 from .iuv_data import IUVData
 from .iuv_requirements import IUVRequirements
-from ..stdout_logger import StdoutLogger as logger
 
 
 # -------------------
@@ -202,10 +202,7 @@ class IUV:
         frame = frame.f_back
         frame = frame.f_back
 
-        tb = types.TracebackType(tb_next=None,
-                                 tb_frame=frame,
-                                 tb_lasti=frame.f_lasti,
-                                 tb_lineno=frame.f_lineno)
+        tb = types.TracebackType(tb_next=None, tb_frame=frame, tb_lasti=frame.f_lasti, tb_lineno=frame.f_lineno)
 
         location = f'{tb.tb_frame.f_code.co_filename}({tb.tb_frame.f_lineno})'  # pylint: disable=no-member
         return tb, location
@@ -234,9 +231,7 @@ class IUV:
     # @param actual          the actual value
     # @return the formatted message line
     def _write_result(self, result, location, reqids, expected_type, expected, actual_type, actual):
-        msg = f'{result} verify: {location}\n' \
-              f'     Expected: ({expected_type: <5}): {expected}\n' \
-              f'     Actual  : ({actual_type: <5}): {actual}'
+        msg = f'{result} verify: {location}\n     Expected: ({expected_type: <5}): {expected}\n     Actual  : ({actual_type: <5}): {actual}'
         self._write(msg)
 
         # get the requirement desc

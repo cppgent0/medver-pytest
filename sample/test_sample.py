@@ -9,7 +9,6 @@ from medver_pytest import pth
 # -------------------
 ## holds sample medver-pytest verification tests
 class TestSample(unittest.TestCase):
-
     # --------------------
     ## run once per invocation of the test suite
     @classmethod
@@ -150,8 +149,7 @@ class TestSample(unittest.TestCase):
         pth.proto.step_manual_action(f'press Done to indicate it was done\n{long_line}\n{extra_lines}')
 
         # failed action step
-        pth.proto.step_manual_action('enter "no can do" for the reason,\n'
-                                     'press Can\'t Do to indicate it can not be completed')
+        pth.proto.step_manual_action('enter "no can do" for the reason,\npress Can\'t Do to indicate it can not be completed')
 
         pth.proto.step('after manual steps')
         pth.ver.verify_true(True)

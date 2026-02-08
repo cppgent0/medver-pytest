@@ -230,8 +230,7 @@ class Protocol:
         if not services.view:
             services.view = Gui()
 
-        state, reason = services.view.show_step_action(self._protocol['proto_id'],
-                                                       desc)
+        state, reason = services.view.show_step_action(self._protocol['proto_id'], desc)
         if state == 'abort':
             msg = 'step_manual_action: tester pressed Abort'
             services.harness.ver.report_abort(msg, rs.location)

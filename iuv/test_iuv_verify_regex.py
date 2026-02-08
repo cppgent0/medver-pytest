@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestVerifyRegex(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -42,14 +41,14 @@ class TestVerifyRegex(unittest.TestCase):
 
         # check result has int format
         pth.iuv.iuv_verify('FAIL', result['result'], ['IUV-043', 'IUV-036'])
-        pth.iuv.iuv_verify('matches r\'\\d+\'', result['expected_formatted'], 'IUV-060')
+        pth.iuv.iuv_verify("matches r'\\d+'", result['expected_formatted'], 'IUV-060')
         pth.iuv.iuv_verify('str', result['expected_type'], 'IUV-023')
         pth.iuv.iuv_verify('abc', result['actual_formatted'], 'IUV-023')
         pth.iuv.iuv_verify('str', result['actual_type'], 'IUV-023')
         pth.iuv.iuv_verify('test_iuv_verify_regex', result['location'][0:21], 'IUV-062')
 
         pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
-        pth.iuv.iuv_verify('Expected (str)     : matches r\'\\d+\'', pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify("Expected (str)     : matches r'\\d+'", pth.iuv.stdout_lines[0], 'IUV-061')
         pth.iuv.iuv_verify('Actual   (str)     : abc', pth.iuv.stdout_lines[1], 'IUV-061')
 
     # --------------------
@@ -65,7 +64,7 @@ class TestVerifyRegex(unittest.TestCase):
 
         # check result has int format
         pth.iuv.iuv_verify('PASS', result['result'], ['IUV-043', 'IUV-021'])
-        pth.iuv.iuv_verify('matches r\'\\d+\'', result['expected_formatted'], 'IUV-060')
+        pth.iuv.iuv_verify("matches r'\\d+'", result['expected_formatted'], 'IUV-060')
         pth.iuv.iuv_verify('str', result['expected_type'], 'IUV-023')
         pth.iuv.iuv_verify('123', result['actual_formatted'], 'IUV-023')
         pth.iuv.iuv_verify('str', result['actual_type'], 'IUV-023')

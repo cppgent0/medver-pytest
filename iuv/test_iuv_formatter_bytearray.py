@@ -5,7 +5,6 @@ from src.medver_pytest import pth, services
 
 # -------------------
 class TestFormatterBytearray(unittest.TestCase):
-
     # --------------------
     @classmethod
     def setUpClass(cls):
@@ -52,8 +51,8 @@ class TestFormatterBytearray(unittest.TestCase):
         pth.iuv.iuv_verify(None, formatter, 'IUV-022')
 
         pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
-        pth.iuv.iuv_verify('Expected (bytearray): bytearray(b\'\\x01\\x02\')', pth.iuv.stdout_lines[0], 'IUV-061')
-        pth.iuv.iuv_verify('Actual   (bytearray): bytearray(b\'\\x01\\x00\')', pth.iuv.stdout_lines[1], 'IUV-061')
+        pth.iuv.iuv_verify("Expected (bytearray): bytearray(b'\\x01\\x02')", pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify("Actual   (bytearray): bytearray(b'\\x01\\x00')", pth.iuv.stdout_lines[1], 'IUV-061')
 
     # --------------------
     def test_1_no_formatting_bytearray_pass(self):
@@ -87,8 +86,8 @@ class TestFormatterBytearray(unittest.TestCase):
         fmt = pth.ver.get_formatter()
         fmt.as_hex = True
 
-        bstr1 = bytearray(b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10')
-        bstr2 = bytearray(b'\x01\x0A\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10')
+        bstr1 = bytearray(b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10')
+        bstr2 = bytearray(b'\x01\x0a\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10')
         pth.ver.verify_equal(bstr1, bstr2, reqids='MOCK-001', formatter=fmt)
 
         act_proto = pth.proto.iuv_get_protocol()
@@ -109,10 +108,8 @@ class TestFormatterBytearray(unittest.TestCase):
         pth.iuv.iuv_verify(None, formatter['format'], 'IUV-030')
 
         pth.iuv.iuv_verify(2, len(pth.iuv.stdout_lines), 'IUV-061')
-        pth.iuv.iuv_verify('Expected (bytearray): 01 02 03 04 05 06 07 08\n09 0A 0B 0C 0D 0E 0F 10',
-                           pth.iuv.stdout_lines[0], 'IUV-061')
-        pth.iuv.iuv_verify('Actual   (bytearray): 01 0A 03 04 05 06 07 08\n09 0A 0B 0C 0D 0E 0F 10',
-                           pth.iuv.stdout_lines[1], 'IUV-061')
+        pth.iuv.iuv_verify('Expected (bytearray): 01 02 03 04 05 06 07 08\n09 0A 0B 0C 0D 0E 0F 10', pth.iuv.stdout_lines[0], 'IUV-061')
+        pth.iuv.iuv_verify('Actual   (bytearray): 01 0A 03 04 05 06 07 08\n09 0A 0B 0C 0D 0E 0F 10', pth.iuv.stdout_lines[1], 'IUV-061')
 
     # --------------------
     def test_2_as_hex_bytearray_pass(self):
@@ -122,7 +119,7 @@ class TestFormatterBytearray(unittest.TestCase):
         fmt = pth.ver.get_formatter()
         fmt.as_hex = True
 
-        bstr = bytearray(b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0A\x0B\x0C\x0D\x0E\x0F\x10')
+        bstr = bytearray(b'\x01\x02\x03\x04\x05\x06\x07\x08\x09\x0a\x0b\x0c\x0d\x0e\x0f\x10')
         pth.ver.verify_equal(bstr, bstr, reqids='MOCK-001', formatter=fmt)
 
         act_proto = pth.proto.iuv_get_protocol()

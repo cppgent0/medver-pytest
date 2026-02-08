@@ -1,7 +1,7 @@
-from .gen_tp_base import GenTpBase
-from ..common.gen_base_minhtml import GenBaseMinHtml
 from ... import services
 from ...result_summary import ResultSummary
+from ..common.gen_base_minhtml import GenBaseMinHtml
+from .gen_tp_base import GenTpBase
 
 
 # -------------------
@@ -98,7 +98,7 @@ class GenTpMinHtml(GenBaseMinHtml, GenTpBase):
         # row 0
         start_date = f'<strong>{"Start date": <17}</strong>: '
         if self._do_results:
-            start_date += protocol["start_date"]
+            start_date += protocol['start_date']
         self._gen_tr_open(css_class='ver-report-info1')
         self._gen_td(f'<strong>{protocol["proto_id"]}</strong>: {protocol["desc"]}', 'ver-report-info1-col1')
         self._gen_td(start_date, 'ver-report-info1-col2')
@@ -118,15 +118,15 @@ class GenTpMinHtml(GenBaseMinHtml, GenTpBase):
 
         # row 3
         self._gen_tr_open(css_class='ver-report-info2')
-        fmt_str = self._get_list(protocol["objectives"])
+        fmt_str = self._get_list(protocol['objectives'])
         self._fp.write(f'<td colspan="2" class="ver-report-info2-col1"><strong>Objectives</strong>: {fmt_str}</td>\n')
         self._gen_tr_close()
 
         # row 4
         self._gen_tr_open(css_class='ver-report-info1')
-        fmt_str = self._get_list(protocol["preconditions"])
+        fmt_str = self._get_list(protocol['preconditions'])
         self._gen_td(f'<strong>Preconditions</strong>: {fmt_str}', 'ver-report-info1-col1')
-        fmt_str = self._get_list(protocol["deviations"])
+        fmt_str = self._get_list(protocol['deviations'])
         self._gen_td(f'<strong>Deviations</strong>: {fmt_str}', 'ver-report-info1-col2')
         self._gen_tr_close()
 

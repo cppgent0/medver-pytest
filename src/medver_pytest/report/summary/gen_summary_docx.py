@@ -3,10 +3,10 @@ import os
 from docx import Document
 from docx.shared import Inches
 
-from .gen_summary_base import GenSummaryBase
-from ..common.gen_base_docx import GenBaseDocx
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_docx import GenBaseDocx
+from .gen_summary_base import GenSummaryBase
 
 
 # -------------------
@@ -143,13 +143,19 @@ class GenSummaryDocx(GenBaseDocx, GenSummaryBase):
             count = ''
 
         row = self._tbl.add_row().cells
-        row[0].paragraphs[0].add_run(str(msg), )
+        row[0].paragraphs[0].add_run(
+            str(msg),
+        )
         row[0].paragraphs[0].style = 'ver_table1_cell'
 
-        row[1].paragraphs[0].add_run(f'{count: >8}', )
+        row[1].paragraphs[0].add_run(
+            f'{count: >8}',
+        )
         row[1].paragraphs[0].style = 'ver_table1_cell'
 
-        row[2].paragraphs[0].add_run(f'{pct: >8}', )
+        row[2].paragraphs[0].add_run(
+            f'{pct: >8}',
+        )
         row[2].paragraphs[0].style = 'ver_table1_cell'
 
     # -------------------

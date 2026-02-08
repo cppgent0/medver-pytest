@@ -1,9 +1,9 @@
 import os
 
-from .gen_trace_matrix_base import GenTraceMatrixBase
-from ..common.gen_base_minhtml import GenBaseMinHtml
 from ... import services
 from ...constants import Constants
+from ..common.gen_base_minhtml import GenBaseMinHtml
+from .gen_trace_matrix_base import GenTraceMatrixBase
 
 
 # -------------------

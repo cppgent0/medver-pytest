@@ -48,12 +48,7 @@ class TestReport(unittest.TestCase):
         logger.line('checking report files:')
         ok = True
         extensions = ['docx', 'pdf', 'txt']
-        valid_files = [
-            Constants.summary_fname,
-            Constants.tp_protocol_fname,
-            Constants.tp_report_fname,
-            Constants.trace_fname
-        ]
+        valid_files = [Constants.summary_fname, Constants.tp_protocol_fname, Constants.tp_report_fname, Constants.trace_fname]
 
         for fname in valid_files:
             for ext in extensions:
