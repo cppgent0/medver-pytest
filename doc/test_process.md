@@ -57,7 +57,8 @@ Run the following in order:
     This step runs various static analysis tests
 
     ```bash
-    ./do_lint
+    ./do_lint       # python linter
+    ./do_lint ruff  # python linter
     ```
 
     * **Expected**: no warnings or errors
