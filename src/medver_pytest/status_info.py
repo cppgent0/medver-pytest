@@ -88,7 +88,7 @@ class StatusInfo:
                 'last_position_x': self._last_position_x,
                 'last_position_y': self._last_position_y,
             }
-            json.dump(j, fp, indent=4)
+            json.dump(j, fp, indent=2)
 
     # -------------------
     ## save data from file, if it exists.

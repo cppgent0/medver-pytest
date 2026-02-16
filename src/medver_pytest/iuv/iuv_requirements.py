@@ -97,7 +97,7 @@ class IUVRequirements:
     def save_trace(self):
         if self._trace != {}:
             with open(self._trace_path, 'w', encoding='utf-8') as fp:
-                json.dump(self._trace, fp, indent=4)
+                json.dump(self._trace, fp, indent=2)
 
     # -------------------
     ## report summary of tested requirements and which passed/failed
