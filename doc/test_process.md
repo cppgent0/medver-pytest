@@ -6,18 +6,10 @@ Run the following in order:
 
 1. **ensure xplat_utils is installed**
 
-    The first time after cloning this project, run:
+    The first time after cloning this project, or for any updates, run:
 
     ```bash
-    # note: any changes done in xplat_utils will be deleted
-    # only do once!
-    ./do_subm_update full
-    ```
-
-    If there is an update to xplat_utils, use:
-
-    ```bash
-    ./do_subm_update
+    zpm xplat-install
     ```
 
 1. **remove out directory**
@@ -25,8 +17,8 @@ Run the following in order:
     This step ensures the output directory has no stale data in it.
 
     ```bash
-    ./do_clean full   # to clean out venv and pycaches
-    ./do_clean
+    zpm clean       # to clean out directory
+    zpm clean full  # to clean out pycaches, coverage, and other temp files
     ```
 
 1. **run do_install**
@@ -34,8 +26,10 @@ Run the following in order:
     This step ensures additional utilities and python modules are installed correctly
 
     ```bash
-    ./do_install full      # do this once and then periodically
-    ./do_install
+    zpm install full   # to install any OS packages and virtualenv
+    zpm install sync   # to install virtualenv only
+    zpm install fast   # to do a quick check of virtualenv
+    zpm install        # same as fast
     ```
 
     * **Expected**: no warnings or errors
@@ -45,8 +39,8 @@ Run the following in order:
     This step generates the low-level documentation
 
     ```bash
-    ./do_doc
-    ./do_check  # check Doxyfile content
+    zpm doc      # generate doxygen doc
+    zpm check    # check Doxyfile content
     ```
 
     * **Expected**: out/doxygen.txt is empty, has no warnings or errors
@@ -57,8 +51,8 @@ Run the following in order:
     This step runs various static analysis tests
 
     ```bash
-    ./do_lint       # python linter
-    ./do_lint ruff  # python linter
+    zpm lint       # run pylint linter
+    zpm lint ruff  # run ruff linter
     ```
 
     * **Expected**: no warnings or errors
@@ -69,13 +63,9 @@ Run the following in order:
 
     ```bash
     # if necessary, update xplat.cfg with a new version string
-    ./do_publish
+    zpm publish
     # for development; allow publish if even there are open git operations
-    ./do_publish allow
-
-    # wait 10s
-    ./do_update
-    # ... or repeat do_update until the new version is installed
+    zpm publish allow
     ```
 
     * **Expected**: no warnings or errors to stdout/stderr
@@ -87,8 +77,8 @@ Run the following in order:
     This step ensures sample tests of the module can be run
 
     ```bash
-    ./doit -k test_0    # run a sample automated test
-    ./doit -k manual    # run a sample manual test
+    zpm doit -k test_0    # run a sample automated test
+    zpm doit -k manual    # run a sample manual test
     ```
 
     * **Expected**: no failures or other warnings, PASSED only
@@ -101,9 +91,9 @@ Run the following in order:
 
     ```bash
     ./do_iuv   # must be done first to clear coverage
-    ./do_ut
+    zpm ut
 
-    ./do_ut -k test_ut_cfg  # for single UT cases
+    zpm ut -k test_ut_cfg  # for single UT cases
     ```
 
     * **Expected**: IUV report shows 100.0% pass
