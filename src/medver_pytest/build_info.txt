@@ -2,12 +2,10 @@
     python_version = '3.12.3'
     os_name = 'nt:msys2'
     version = '1.2.0'
-    git_sha = '9213332cb10834546f4e7e87860e7f4a633af0ca'
+    git_sha = '607f20990ab860f0f03f66fabe1d0e4b18c1d6a4'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .vscode/settings.json',
-        'M  tools/zpm',
-        '?? src/medver_pytest/build_info.txt',
+        ' M src/medver_pytest/build_info.txt',
     ]
     git_unpushed = [
     ]
