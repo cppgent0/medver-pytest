@@ -1,12 +1,11 @@
 /* === Build Info:
     python_version = '3.12.3'
-    os_name = 'posix:macos'
+    os_name = 'posix:ubuntu'
     version = '1.2.0'
-    git_sha = '5cb5ec500ceb4ef335cbef6431c0f9596523bad3'
+    git_sha = 'e77e26ba1d199f393a212e4ff44b7cbba38f9f30'
     git_branch = 'zpm-conversion'
     git_uncommitted = [
-        'M  .vscode/c_cpp_properties.json',
-        'MM src/medver_pytest/build_info.txt',
+        ' M src/medver_pytest/build_info.txt',
     ]
     git_unpushed = [
     ]
