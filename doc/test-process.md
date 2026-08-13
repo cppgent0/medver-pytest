@@ -21,7 +21,7 @@ Run the following in order:
     zpm clean full  # to clean out pycaches, coverage, and other temp files
     ```
 
-1. **run do_install**
+1. **run install**
 
     This step ensures additional utilities and python modules are installed correctly
 
